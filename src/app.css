@@ -21,7 +21,7 @@ body {
 }
 
 .brand {
-justify-self: start;
+    justify-self: start;
     font-size: 1.125rem;
     font-weight: 600;
     text-decoration: none;
@@ -78,3 +78,21 @@ justify-self: start;
 .together a:hover {
     color: #b76643;
 }
+
+.brand-group {
+    position: relative;
+    display: inline-block;
+}
+
+.brand-github {
+    position: absolute;
+    top: -0.35em;
+    display: inline-flex;
+    line-height: 1;
+}
+
+.brand-github .icon {
+    width: 0.85em;
+    height: 0.85em;
+}
+

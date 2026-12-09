@@ -14,9 +14,10 @@
 
 <main>
 	<header class="site-header">
-		<a href="/" class="brand">Tom Ponton</a>
-		<a href="https://github.com/drachens1?tab=repositories"><img src={github_dark} class="icon" alt="hi"></a>
-		<div class="github-icon"></div>
+		<div class="brand-group">
+			<a href="/" class="brand">Tom Ponton</a>
+			<a href="https://github.com/drachens1?tab=repositories" class="brand-github"><img src={github_dark} class="icon" alt="hi"></a>
+		</div>
 		<nav class="together">
 			<a href="/">Home</a>
 			<a href="/">About</a>
