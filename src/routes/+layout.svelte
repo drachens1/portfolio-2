@@ -1,5 +1,6 @@
 <script lang="ts">
 	import favicon from '#lib/assets/favicon.svg';
+	import github_dark from '#lib/assets/github_dark.svg';
 	import type { LayoutProps } from './$types';
 	import '../app.css';
   import Top from '#lib/components/Top.svelte';
@@ -14,6 +15,8 @@
 <main>
 	<header class="site-header">
 		<a href="/" class="brand">Tom Ponton</a>
+		<a href="https://github.com/drachens1?tab=repositories"><img src={github_dark} class="icon" alt="hi"></a>
+		<div class="github-icon"></div>
 		<nav class="together">
 			<a href="/">Home</a>
 			<a href="/">About</a>
