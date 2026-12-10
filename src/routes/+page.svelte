@@ -1,11 +1,13 @@
 <script>
+  import MiniProjectsDisplayer from "#lib/components/MiniProjectsDisplayer.svelte";
   import ProjectComp from "#lib/components/ProjectComp.svelte";
+  import { projectStore } from "#lib/stores/projectStore.svelte.ts";
 
-  let projects = $derived([]);
-
+    let projects = $derived(projectStore.projects);
 </script>
 
 <section class="welcome-section">
+    <MiniProjectsDisplayer />
     <div class="center-stage">
         <div class="center-box">
             <h1>Tom Ponton</h1>
@@ -14,9 +16,6 @@
     </div>
 </section>
 <section class="project-section">
-{#each projects as project}
-    <ProjectComp {project}></ProjectComp>
-{/each}
 <p>aa</p>
 <p>aa</p>
 <p>aa</p>
