@@ -16,19 +16,17 @@
 	<header class="site-header">
 		<div class="brand-group">
 			<a href="/" class="brand">Tom Ponton</a>
-			<a href="https://github.com/drachens1?tab=repositories" class="brand-github"><img src={github_dark} class="icon" alt="hi"></a>
+			<a href="https://github.com/drachens1?tab=repositories" class="brand-github"><img src={github_dark} class="icon" alt="github link"></a>
 		</div>
 		<nav class="together">
 			<a href="/">Home</a>
-			<a href="/">About</a>
+			<a href="/projects">Projects</a>
+			<a href="/about">About</a>
 		</nav>
 
 		<div class="spacer" aria-hidden="true"></div>
 	</header>
 	{@render children()}
-	<footer class="site-footer">
-		
-	</footer>
 </main>
 
 <Top />

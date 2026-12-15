@@ -6,6 +6,8 @@ export interface Project {
 }
 
 export interface Projects {
+    rows: number;
+    columns: number;
     projects: Project[]
 }
 
