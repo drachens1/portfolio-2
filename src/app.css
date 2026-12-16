@@ -64,28 +64,23 @@ body {
 
 .welcome-section {
 	position: relative;
-	min-height: 280px;
-	aspect-ratio: 3360 / 1632;
 }
 
 .welcome-section .mini-container {
-	position: absolute;
-	left: 0;
-	top: 0;
+	position: relative;
 	width: 100%;
-	min-height: 280px;
 	height: auto;
-	aspect-ratio: 3360 / 1632;
 	z-index: 1;
 }
 
 .center-stage {
-	position: relative;
+	position: absolute;
+	inset: 0;
 	z-index: 2;
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	height: 100%;
+	height: auto;
 	pointer-events: none;
 }
 
@@ -116,8 +111,8 @@ body {
 	inset: 0;
 	z-index: 10;
 	display: grid;
-	padding: 0.25rem;
-	gap: 0.25rem;
+	padding: 0;
+	gap: 0;
 }
 
 .mini-project {
@@ -180,3 +175,27 @@ body {
 	color: #fff;
 	background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
 }
+
+.about {
+	background-color: #172023;
+	border-radius: 20px;
+	margin: 20%;
+	text-align: center;
+	padding: 20px;
+}
+
+.project {
+	background-color: #172023;
+	border-radius: 20px;
+	margin: 20%;
+	text-align: center;
+	padding: 20px;
+}
+
+.projects {
+	background-color: #172023;
+	border-radius: 20px;
+	text-align: center;
+	padding: 20px;
+}
+

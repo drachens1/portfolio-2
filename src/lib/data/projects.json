@@ -4,6 +4,7 @@
     "projects": [
         {
             "name": "Bayograde",
+            "url_name": "bayograde",
             "image": "bayograde.png",
             "videos": [
                 "bayograde-clips-seg1.mp4",
