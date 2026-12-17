@@ -1,12 +1,12 @@
 {
-  "rows": 4,
+  "rows": 6,
   "columns": 6,
-  "tile_width": 480,
-  "tile_height": 272,
+  "tile_width": 240,
+  "tile_height": 136,
   "tile_gap_x": 2,
   "tile_gap_y": 2,
   "fps": 20,
-  "crf": 28,
+  "crf": 22,
   "clip_seconds": 15,
   "seed": 42,
   "screen_dimensions": [
