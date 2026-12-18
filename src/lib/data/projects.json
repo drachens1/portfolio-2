@@ -5,6 +5,11 @@
         {
             "name": "Bayograde",
             "url_name": "bayograde",
+            "github": [
+                {
+                    "url": "https://github.com/drachens1/Bayograde"
+                }
+            ],
             "image": "bayograde.png",
             "videos": [
                 "bayograde-clips-seg1.mp4",
@@ -18,6 +23,11 @@
         {
             "name": "ACorporateWorld",
             "url_name": "acorporateworld",
+            "github": [
+                {
+                    "url": "https://github.com/drachens1/ACorporateWorld"
+                }
+            ],
             "image": "acorporateworld.png",
             "videos": [
 
@@ -33,10 +43,20 @@
         },
         {
             "name": "Tmail",
-            "url_name": "",
-            "image": "",
+            "url_name": "tmail",
+            "github": [
+                {
+                    "title": "Client",
+                    "url": "https://github.com/drachens1/TMailClient2"
+                },
+                {
+                    "title": "Server",
+                    "url": "https://github.com/drachens1/TMailServer"
+                }
+            ],
+            "image": "tmail.png",
             "videos": [
-                
+                "tmail.mp4"
             ]
         },
         {
@@ -70,15 +90,7 @@
             "videos": [
                 
             ]
-        },
-        {
-            "name": "",
-            "url_name": "",
-            "image": "",
-            "videos": [
-                
-            ]
-        },
+        }, 
         {
             "name": "YT Blocker",
             "url_name": "",
