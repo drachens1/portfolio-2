@@ -30,15 +30,21 @@
             ],
             "image": "acorporateworld.png",
             "videos": [
-
+                "acorporate-seg1.mp4",
+                "acorporate-seg2.mp4"
             ]
         },
         {
             "name": "ACorporateWorld Builder",
             "url_name": "",
-            "image": "",
+            "github": [
+                {
+                    "url": "https://github.com/drachens1/ACorporateWorldBuilder"
+                }
+            ],
+            "image": "acorporatebuilder.png",
             "videos": [
-
+                "acorporatebuilder.mp4"
             ]
         },
         {
@@ -61,7 +67,7 @@
         },
         {
             "name": "Baron Golden",
-            "url_name": "",
+            "url_name": "baron_golden",
             "image": "",
             "videos": [
                 
@@ -69,26 +75,50 @@
         },
         {
             "name": "Intellij Run",
-            "url_name": "",
-            "image": "",
+            "url_name": "intellij_run",
+            "image": "intellij.png",
             "videos": [
-                
+                "intellijrun.mp4"
             ]
         },
         {
             "name": "School Database",
-            "url_name": "",
-            "image": "",
+            "url_name": "school_database",
+            "github": [
+                {
+                    "title": "server",
+                    "url": "https://github.com/drachens1/school-database"
+                },
+                {
+                    "title": "client",
+                    "url": "https://github.com/drachens1/school-database-frontend"
+                }
+            ],
+            "image": "schooldatabase.png",
             "videos": [
                 
             ]
         },
         {
             "name": "Wallpaper",
-            "url_name": "",
-            "image": "",
+            "url_name": "wallpaper",
+            "github": [
+                {
+                    "title": "Android",
+                    "url": "https://github.com/drachens1/WallpaperAndroid"
+                },
+                {
+                    "title": "Client",
+                    "url": "https://github.com/drachens1/WallpaperClient"
+                },
+                {
+                    "title": "Server",
+                    "url": "https://github.com/drachens1/WallpaperServer"
+                }
+            ],
+            "image": "wallpaper.png",
             "videos": [
-                
+                "wallpaper.mp4"
             ]
         }, 
         {
@@ -117,7 +147,7 @@
         },
         {
             "name": "Flashcards",
-            "url_name": "",
+            "url_name": "flashcards",
             "image": "",
             "videos": [
                 
@@ -125,8 +155,8 @@
         },
         {
             "name": "Bayograde Web",
-            "url_name": "",
-            "image": "",
+            "url_name": "bayograde_web",
+            "image": "bayogradeweb.png",
             "videos": [
                 
             ]
@@ -134,6 +164,52 @@
         {
             "name": "Random Engines",
             "url_name": "",
+            "github": [
+                {
+                    "title": "",
+                    "url": "https://github.com/drachens1/ActualDrachEngine2"
+                },
+                {
+                    "title": "",
+                    "url": "https://github.com/drachens1/ActualDrachEngine"
+                },
+                {
+                    "title": "",
+                    "url": "https://github.com/drachens1/RustEngine6"
+                },
+                {
+                    "title": "",
+                    "url": "https://github.com/drachens1/RustEngine5"
+                },
+                {
+                    "title": "",
+                    "url": "https://github.com/drachens1/RustEngine4"
+                },
+                {
+                    "title": "",
+                    "url": "https://github.com/drachens1/RustEngine3"
+                },
+                {
+                    "title": "",
+                    "url": "https://github.com/drachens1/RustEngine2"
+                },
+                {
+                    "title": "",
+                    "url": "https://github.com/drachens1/RustEngine"
+                },
+                {
+                    "title": "",
+                    "url": "https://github.com/drachens1/SimpleEngine"
+                },
+                {
+                    "title": "",
+                    "url": "https://github.com/drachens1/CivEngine"
+                },
+                {
+                    "title": "",
+                    "url": "https://github.com/drachens1/GenesisEngine"
+                }
+            ],
             "image": "",
             "videos": [
                 
@@ -141,10 +217,20 @@
         },
         {
             "name": "My Diary",
-            "url_name": "",
-            "image": "",
+            "url_name": "my_diary",
+            "github": [
+                {
+                    "title": "server",
+                    "url": "https://github.com/drachens1/MyDiaryServer"
+                },
+                {
+                    "title": "client",
+                    "url": "https://github.com/drachens1/MyDiary"
+                }
+            ],
+            "image": "mydiary.png",
             "videos": [
-                
+                "mydiary.mp4"
             ]
         },
         {
