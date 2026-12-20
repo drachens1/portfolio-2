@@ -9,6 +9,22 @@
   "crf": 22,
   "clip_seconds": 15,
   "seed": 42,
+  "videos": [
+    "bayograde-clips-seg1.mp4",
+    "bayograde-clips-seg2.mp4",
+    "bayograde-clips-seg3.mp4",
+    "bayograde-clips-seg4.mp4",
+    "bayograde-clips-seg5.mp4",
+    "bayograde-clips-seg6.mp4",
+    "acorporate-seg1.mp4",
+    "acorporate-seg2.mp4",
+    "acorporatebuilder.mp4",
+    "tmail.mp4",
+    "intellijrun.mp4",
+    "wallpaper.mp4",
+    "mydiary.mp4",
+    "timer.mp4"
+  ],
   "screen_dimensions": [
     { "width": 1280, "height": 720 },
     { "width": 1366, "height": 768 },

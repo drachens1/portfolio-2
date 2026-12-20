@@ -5,6 +5,7 @@ export interface Project {
     github?: GithubLink[],
     image: string,
     videos: string[],
+    description: string,
 }
 
 export interface Projects {
