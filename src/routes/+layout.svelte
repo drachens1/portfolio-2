@@ -10,6 +10,7 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<title>Tom Ponton's Portfolio</title>
 </svelte:head>
 
 <main>

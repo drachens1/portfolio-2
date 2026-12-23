@@ -3,51 +3,71 @@
 	import { scale } from 'svelte/transition';
 	import { projectStore } from '#lib/stores/projectStore.svelte.ts';
 	import type { Project } from '#lib/types/project.ts';
-	import projectSettings from '#lib/data/project_settings.json';
 
-	const FALLBACK_MOSAIC_SRC = '/videos/mosaic-grid-1280x720.mp4';
-	const mosaicPresets = [
-		{ width: 1024, height: 768 },
-		{ width: 1280, height: 720 },
-		{ width: 1280, height: 800 },
-		{ width: 1366, height: 768 },
-		{ width: 1440, height: 900 },
-		{ width: 1536, height: 864 },
-		{ width: 1600, height: 900 },
-		{ width: 1920, height: 1080 },
-		{ width: 2560, height: 1440 },
-		{ width: 360, height: 800 },
-		{ width: 390, height: 844 },
-		{ width: 414, height: 896 },
-		{ width: 768, height: 1024 },
-		{ width: 800, height: 1280 },
-		{ width: 3840, height: 2160 }
-	];
+	interface ScreenPreset {
+		width: number;
+		height: number;
+	}
+
+	interface MosaicCell {
+		project: Project;
+		videos: string[];
+		activeVideoSrc: string;
+		cellIndex: number;
+	}
 
 	let viewport = $state({ width: 1280, height: 720 });
 	let projects = $derived(projectStore.projects);
+	let settings = $derived(projectStore.project_settings);
+
+	let mosaicPresets = $derived<ScreenPreset[]>(settings.screen_dimensions);
+	let presetNameSet = $derived(
+		new Set(mosaicPresets.map((p) => `mosaic-grid-${p.width}x${p.height}.mp4`))
+	);
+	let explicitVideos = $derived<string[]>(settings.videos);
 
 	function getGridDimensions(width: number, height: number) {
 		return {
 			columns: Math.min(
-				projectSettings.columns,
-				Math.max(1, Math.floor((width + projectSettings.tile_gap_x) / (projectSettings.tile_width + projectSettings.tile_gap_x)))
+				settings.columns,
+				Math.max(
+					1,
+					Math.floor(
+						(width + settings.tile_gap_x) / (settings.tile_width + settings.tile_gap_x)
+					)
+				)
 			),
 			rows: Math.min(
-				projectSettings.rows,
-				Math.max(1, Math.floor((height + projectSettings.tile_gap_y) / (projectSettings.tile_height + projectSettings.tile_gap_y)))
+				settings.rows,
+				Math.max(
+					1,
+					Math.floor(
+						(height + settings.tile_gap_y) / (settings.tile_height + settings.tile_gap_y)
+					)
+				)
 			)
 		};
 	}
 
-	function getMosaicPreset(width: number, height: number, columns: number, rows: number) {
-		return mosaicPresets
+	function getMosaicPreset(
+		width: number,
+		height: number,
+		columns: number,
+		rows: number,
+		presets: ScreenPreset[]
+	) {
+		return presets
 			.map((preset) => ({ ...preset, ...getGridDimensions(preset.width, preset.height) }))
 			.sort((a, b) => {
 				const aLayoutDistance = Math.abs(a.columns - columns) + Math.abs(a.rows - rows);
 				const bLayoutDistance = Math.abs(b.columns - columns) + Math.abs(b.rows - rows);
 				if (aLayoutDistance !== bLayoutDistance) return aLayoutDistance - bLayoutDistance;
-				return Math.abs(a.width - width) + Math.abs(a.height - height) - Math.abs(b.width - width) - Math.abs(b.height - height);
+				return (
+					Math.abs(a.width - width) +
+					Math.abs(a.height - height) -
+					Math.abs(b.width - width) -
+					Math.abs(b.height - height)
+				);
 			})[0];
 	}
 
@@ -68,16 +88,16 @@
 	const COLS = $derived(grid.columns);
 	const rows = $derived(grid.rows);
 	const cellCount = $derived(rows * COLS);
-	const mosaicWidth = $derived(COLS * projectSettings.tile_width + (COLS - 1) * projectSettings.tile_gap_x);
-	const mosaicHeight = $derived(rows * projectSettings.tile_height + (rows - 1) * projectSettings.tile_gap_y);
-	let mosaicPreset = $derived(getMosaicPreset(viewport.width, viewport.height, COLS, rows));
-	let failedMosaicSrc = $state<string | null>(null);
-	let mosaicSrc = $derived.by(() => {
-		const desiredSrc = mosaicPreset
+	const mosaicWidth = $derived(COLS * settings.tile_width + (COLS - 1) * settings.tile_gap_x);
+	const mosaicHeight = $derived(rows * settings.tile_height + (rows - 1) * settings.tile_gap_y);
+	let mosaicPreset = $derived(
+		getMosaicPreset(viewport.width, viewport.height, COLS, rows, mosaicPresets)
+	);
+	let mosaicSrc = $derived(
+		mosaicPreset
 			? `/videos/mosaic-grid-${mosaicPreset.width}x${mosaicPreset.height}.mp4`
-			: FALLBACK_MOSAIC_SRC;
-		return desiredSrc === failedMosaicSrc ? FALLBACK_MOSAIC_SRC : desiredSrc;
-	});
+			: undefined
+	);
 
 	let hoveredCell = $state<number | null>(null);
 
@@ -96,10 +116,6 @@
 		return () => window.removeEventListener('resize', updateViewport);
 	});
 
-	function handleMosaicError() {
-		if (mosaicSrc !== FALLBACK_MOSAIC_SRC) failedMosaicSrc = mosaicSrc;
-	}
-
 	function cleanVideoName(rawPath: string): string | null {
 		if (!rawPath) return null;
 
@@ -109,17 +125,20 @@
 			.pop()
 			?.trim();
 
-		if (!cleaned || cleaned === 'mosaic-grid.mp4') return null;
+		if (!cleaned || cleaned === 'mosaic-grid.mp4' || presetNameSet.has(cleaned)) {
+			return null;
+		}
 		return cleaned;
 	}
 
 	function getProjectVideos(project: Project): string[] {
-		if (project.videos.length === 0) return [];
+		const videos = Array.isArray(project?.videos) ? project.videos : [];
+		if (videos.length === 0) return [];
 
 		const seen = new Set<string>();
 		const srcs: string[] = [];
 
-		for (const raw of project.videos) {
+		for (const raw of videos) {
 			const name = cleanVideoName(raw);
 			if (name && !seen.has(name)) {
 				seen.add(name);
@@ -142,8 +161,49 @@
 		hoveredCell = null;
 	}
 
-	let cells = $derived.by(() => {
-		const projectsWithVideos = projects.projects
+	let cells = $derived.by<MosaicCell[]>(() => {
+		const allProjects = projects.projects;
+		if (allProjects.length === 0) return [];
+
+		if (explicitVideos.length > 0) {
+			const videoToProject = new Map<string, { project: Project; videos: string[] }>();
+			for (const project of allProjects) {
+				const projVideos = getProjectVideos(project);
+				for (const src of projVideos) {
+					if (!videoToProject.has(src)) {
+						videoToProject.set(src, { project, videos: projVideos });
+					}
+				}
+			}
+
+			const orderedSrcs: string[] = [];
+			const seen = new Set<string>();
+			for (const raw of explicitVideos) {
+				const name = cleanVideoName(raw);
+				if (!name) continue;
+				const src = `/videos/${name}`;
+				if (!seen.has(src)) {
+					seen.add(src);
+					orderedSrcs.push(src);
+				}
+			}
+
+			if (orderedSrcs.length > 0) {
+				const fallbackProject = allProjects[0];
+				return Array.from({ length: cellCount }, (_, cellIndex) => {
+					const src = orderedSrcs[cellIndex % orderedSrcs.length];
+					const matched = videoToProject.get(src);
+					return {
+						project: matched?.project ?? fallbackProject,
+						videos: matched?.videos ?? [src],
+						activeVideoSrc: src,
+						cellIndex
+					};
+				});
+			}
+		}
+
+		const projectsWithVideos = allProjects
 			.map((project) => ({ project, videos: getProjectVideos(project) }))
 			.filter(({ videos }) => videos.length > 0);
 		if (projectsWithVideos.length === 0) return [];
@@ -154,38 +214,40 @@
 			return {
 				project,
 				videos,
-				baseClipIdx
+				activeVideoSrc: videos[baseClipIdx]
 			};
 		});
-		const seed = projectSettings.seed + (mosaicPreset?.width ?? viewport.width) * 65537 + (mosaicPreset?.height ?? viewport.height);
+		const seed =
+			settings.seed +
+			(mosaicPreset?.width ?? viewport.width) * 65537 +
+			(mosaicPreset?.height ?? viewport.height);
 		return seededShuffle(unsortedCells, seed).map((cell, cellIndex) => ({ ...cell, cellIndex }));
 	});
-
 </script>
 
 <div class="mini-container" style={`aspect-ratio: ${mosaicWidth} / ${mosaicHeight};`}>
-	{#key mosaicSrc}
-		<video
-			class="mosaic-bg"
-			src={mosaicSrc}
-			muted
-			loop
-			playsinline
-			autoplay
-			preload="metadata"
-			onerror={handleMosaicError}
-			style="object-position: top left;"
-		></video>
-	{/key}
+	{#if mosaicSrc}
+		{#key mosaicSrc}
+			<video
+				class="mosaic-bg"
+				src={mosaicSrc}
+				muted
+				loop
+				playsinline
+				autoplay
+				preload="metadata"
+				style="object-position: top left;"
+			></video>
+		{/key}
+	{/if}
 
 	<div
 		class="hover-grid"
-		style={`grid-template-columns: repeat(${COLS}, minmax(0, 1fr)); grid-template-rows: repeat(${rows}, minmax(0, 1fr)); column-gap: ${projectSettings.tile_gap_x}px; row-gap: ${projectSettings.tile_gap_y}px;`}
+		style={`grid-template-columns: repeat(${COLS}, minmax(0, 1fr)); grid-template-rows: repeat(${rows}, minmax(0, 1fr)); column-gap: ${settings.tile_gap_x}px; row-gap: ${settings.tile_gap_y}px;`}
 		onpointerleave={handleCellLeave}
 	>
 		{#each cells as cell (cell.cellIndex)}
 			{@const isHovered = hoveredCell === cell.cellIndex}
-			{@const activeVideoSrc = cell.videos[cell.baseClipIdx]}
 
 			<a
 				href={`/project/${encodeURIComponent(cell.project.url_name)}`}
@@ -196,11 +258,11 @@
 				data-cell-index={cell.cellIndex}
 				onpointerenter={() => handleCellEnter(cell.cellIndex, cell.videos)}
 			>
-				{#if isHovered && activeVideoSrc}
+				{#if isHovered && cell.activeVideoSrc}
 					<div class="hover-video" transition:scale={{ duration: 220, start: 0.9 }}>
 						<div class="hover-video-frame">
 							<video
-								src={activeVideoSrc}
+								src={cell.activeVideoSrc}
 								muted
 								loop
 								playsinline

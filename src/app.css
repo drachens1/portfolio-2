@@ -312,7 +312,8 @@ body {
 	margin: 0 0 1rem;
 }
 
-.project-detail-github-link {
+.project-detail-github-link,
+.project-detail-site-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.35rem;
@@ -326,16 +327,19 @@ body {
 	border-radius: 999px;
 }
 
-.project-detail-github-link:hover {
+.project-detail-github-link:hover,
+.project-detail-site-link:hover {
 	background: rgba(0, 0, 0, 0.85);
 }
 
-.project-detail-github-link:focus-visible {
+.project-detail-github-link:focus-visible,
+.project-detail-site-link:focus-visible {
 	outline: 3px solid #e27543;
 	outline-offset: 2px;
 }
 
-.project-detail-github-link .icon {
+.project-detail-github-link .icon,
+.project-detail-site-link .icon {
 	width: 1em;
 	height: 1em;
 }
@@ -351,7 +355,8 @@ body {
 	gap: 0.4rem;
 }
 
-.projects .project-github-link {
+.projects .project-github-link,
+.projects .project-site-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.35rem;
@@ -366,11 +371,13 @@ body {
 	backdrop-filter: blur(6px);
 }
 
-.projects .project-github-link:hover {
+.projects .project-github-link:hover,
+.projects .project-site-link:hover {
 	background: rgba(0, 0, 0, 0.85);
 }
 
-.projects .project-github-link:focus-visible {
+.projects .project-github-link:focus-visible,
+.projects .project-site-link:focus-visible {
 	outline: 3px solid #e27543;
 	outline-offset: 2px;
 }
@@ -378,6 +385,13 @@ body {
 .projects .project-github-link .icon {
 	width: 0.85em;
 	height: 0.85em;
+}
+
+.live-indicator {
+	width: 0.55em;
+	height: 0.55em;
+	border-radius: 50%;
+	background: #f04444;
 }
 
 .project-image-placeholder::after {
@@ -395,5 +409,14 @@ body {
 	.projects .project:focus-within {
 		transform: none;
 	}
+}
+
+.gallery {
+	flex-direction: row;
+}
+
+.gallery-img {
+	width: 10%;
+	height: 10%;
 }
 
