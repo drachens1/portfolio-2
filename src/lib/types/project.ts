@@ -32,9 +32,13 @@ export interface ProjectSettings {
     tile_height: number;
     tile_gap_x: number;
     tile_gap_y: number;
+    fps: number;
+    crf: number;
+    clip_seconds: number;
     seed: number;
+    random?: boolean;
     screen_dimensions: ScreenPreset[];
-    videos: string[];
+    videos?: string[];
 }
 
 export interface MosaicCell {
@@ -42,4 +46,16 @@ export interface MosaicCell {
     videos: string[];
     activeVideoSrc: string;
     cellIndex: number;
+}
+
+export type ProjectCellTuple = readonly [projectIndex: number, videoIndex: number];
+
+export interface ProjectSize {
+	columns: number;
+	rows: number;
+	cells: Array<ProjectCellTuple | null>;
+}
+
+export interface ProjectLayout {
+	screens: Record<string, ProjectSize>;
 }
