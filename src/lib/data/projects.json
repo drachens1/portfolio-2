@@ -40,7 +40,7 @@
                 "acorporate-seg1.mp4",
                 "acorporate-seg2.mp4"
             ],
-            "description": ""
+            "description": "I dont think this should be in this colour"
         },
         {
             "name": "ACorporateWorld Builder",
@@ -244,7 +244,10 @@
         {
             "name": "Bayograde Web",
             "url_name": "bayograde_web",
-            "image": "bayogradeweb.png",
+            "image": [
+                "bayogradeweb.png"]
+                ,
+            "site": "bayograde.tomponton.co.uk",
             "github": [
                 {
                     "url": "https://github.com/drachens1/BayogradeWeb"
@@ -440,7 +443,8 @@
                     "url": "https://github.com/drachens1/workexperience-products"
                 }
             ],
-            "site": "https://enigma.tomponton.co.uk/"
+            "site": "https://enigma.tomponton.co.uk/",
+            "description": ""
         }
     ]
 }
