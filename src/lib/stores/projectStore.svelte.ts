@@ -1,18 +1,26 @@
-import type { ProjectSettings, Project, Projects, ProjectLayout } from '#lib/types/project.ts';
-import projects_data from '#lib/data/projects.json';
-import project_settings from '#lib/data/project_settings.json';
-import project_layout from '#lib/data/project_layout.json';
+import personData from '#lib/data/person.json';
+import projectLayoutData from '#lib/data/project_layout.json';
+import projectSettingsData from '#lib/data/project_settings.json';
+import projectData from '#lib/data/projects.json';
+import usageData from '#lib/data/ive_used.json';
+import type { Person } from '#lib/types/person.ts';
+import type { ProjectSettings, Project, Projects, ProjectLayout, Used } from '#lib/types/project.ts';
 import { SvelteMap } from 'svelte/reactivity';
 
 export class ProjectsStore {
-	project_settings = $state<ProjectSettings>(project_settings as ProjectSettings);
-	project_layout = $state<ProjectLayout>(project_layout as unknown as ProjectLayout);
-	projects = $state<Projects>(projects_data as Projects);
+	project_settings = $state<ProjectSettings>(projectSettingsData);
+	project_layout = $state<ProjectLayout>(projectLayoutData as unknown as ProjectLayout);
+	projects = $state<Projects>(projectData);
+	usages = $state<Used[]>(usageData.usages);
+	hovered_usage_id = $state<string | null>(null);
+	selected_usage_id = $state<string | null>(null);
+	person = $state<Person>(personData);
 	project_names = new SvelteMap<string, number>();
 
 	constructor() {
 		this.rebuildIndex();
 	}
+
 
 	rebuildIndex() {
 		this.project_names.clear();
@@ -24,6 +32,11 @@ export class ProjectsStore {
 	get_project_from_name(name: string): Project | undefined {
 		const index = this.project_names.get(name);
 		return index === undefined ? undefined : this.projects.projects[index];
+	}
+
+	get_usages_for_project(project: Project): Used[] {
+		const usedIds = new Set((project.used ?? []).map((id) => id.toLowerCase()));
+		return this.usages.filter((usage) => usedIds.has(usage.id.toLowerCase()));
 	}
 }
 

@@ -19,6 +19,7 @@
 	}
 
 	let viewport = $state({ width: 1280, height: 720 });
+	let hasMeasuredViewport = $state(false);
 	let projects = $derived(projectStore.projects);
 	let settings = $derived(projectStore.project_settings);
 	let layoutManifest = $derived(projectStore.project_layout);
@@ -121,7 +122,7 @@
 	const gapYPercent = $derived(((settings.tile_gap_y / mosaicHeight) * 100).toFixed(4));
 
 	let mosaicSrc = $derived(
-		matchedPreset
+		hasMeasuredViewport && matchedPreset
 			? `/videos/mosaic-grid-${matchedPreset.preset.width}x${matchedPreset.preset.height}.mp4`
 			: undefined
 	);
@@ -135,6 +136,7 @@
 				viewport = nextViewport;
 				hoveredCell = null;
 			}
+			hasMeasuredViewport = true;
 		};
 
 		window.addEventListener('resize', updateViewport);
@@ -243,6 +245,7 @@
 			<video
 				class="mosaic-bg"
 				src={mosaicSrc}
+				aria-hidden="true"
 				muted
 				loop
 				playsinline
@@ -269,15 +272,19 @@
 				class:is-hovered={isHovered}
 				class:is-first-column={cell.cellIndex % COLS === 0}
 				class:is-last-column={cell.cellIndex % COLS === COLS - 1}
+				aria-label={`View ${cell.project.name} project`}
 				data-cell-index={cell.cellIndex}
 				style={`grid-column: ${(cell.cellIndex % COLS) + 1}; grid-row: ${Math.floor(cell.cellIndex / COLS) + 1};`}
 				onpointerenter={() => handleCellEnter(cell.cellIndex, cell.videos)}
+				onfocus={() => handleCellEnter(cell.cellIndex, cell.videos)}
+				onblur={handleCellLeave}
 			>
 				{#if isHovered && cell.activeVideoSrc}
 					<div class="hover-video" transition:scale={{ duration: 220, start: 0.9 }}>
 						<div class="hover-video-frame">
 							<video
 								src={cell.activeVideoSrc}
+								aria-hidden="true"
 								muted
 								loop
 								playsinline

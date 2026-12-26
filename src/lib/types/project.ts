@@ -1,11 +1,12 @@
 
 export interface Project {
     name: string,
+    used?: string[],
     url_name: string,
     github?: GithubLink[],
     site?: string,
     image: string[],
-    videos: string[],
+    videos?: string[],
     description: string,
 }
 
@@ -58,4 +59,10 @@ export interface ProjectSize {
 
 export interface ProjectLayout {
 	screens: Record<string, ProjectSize>;
+}
+
+export interface Used {
+    name: string,
+    id: string,
+    icon: string,
 }

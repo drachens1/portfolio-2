@@ -1,0 +1,59 @@
+{
+    "usages": [
+        {
+            "name": "Python",
+            "id": "p",
+            "icon": "python.svg"
+        },
+        {
+            "name": "Rust",
+            "id": "r",
+            "icon": "rust.svg"
+        },
+        {
+            "name": "TypeScript & Javascript",
+            "id": "tj",
+            "icon": "typescript_javascript.svg"
+        },
+        {
+            "name": "HTML & CSS",
+            "id": "hc",
+            "icon": "html-css.webp"
+        },
+        {
+            "name": "Svelte",
+            "id": "s",
+            "icon": "svelte.svg"
+        },
+        {
+            "name": "Node.js",
+            "id": "n",
+            "icon": "nodejs.svg"
+        },
+        {
+            "name": "Minestom",
+            "id": "m",
+            "icon": "minestom.svg"
+        },
+        {
+            "name": "Tauri",
+            "id": "t",
+            "icon": "tauri.svg"
+        },
+        {
+            "name": "Java",
+            "id": "j",
+            "icon": "java.svg"
+        },
+        {
+            "name": "wgpu",
+            "id": "w",
+            "icon": "wgpu.svg"
+        },
+        {
+            "name": "OpenGL",
+            "id": "o",
+            "icon": "opengl.svg"
+        }
+    ]
+}

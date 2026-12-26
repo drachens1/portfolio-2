@@ -4,13 +4,17 @@
 	"private": true,
 	"type": "module",
 	"imports": {
-		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
 	},
 	"scripts": {
 		"dev": "vite dev",
+		"predev": "npm run images:compress -- static/images",
 		"build": "vite build",
+		"prebuild": "npm run images:compress -- static/images",
+		"start": "node server.js",
+		"prestart": "npm run images:compress -- build/client/images",
 		"preview": "vite preview",
+		"images:compress": "node scripts/compress-images.js",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
@@ -20,9 +24,13 @@
 		"@sveltejs/adapter-node": "^6.0.8",
 		"@sveltejs/kit": "^3.2.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@types/node": "^26.6.12",
 		"svelte": "^5.57.3",
 		"svelte-check": "^4.7.8",
 		"typescript": "^6.0.3",
 		"vite": "^8.3.8"
+	},
+	"dependencies": {
+		"sharp": "^0.34.5"
 	}
 }
