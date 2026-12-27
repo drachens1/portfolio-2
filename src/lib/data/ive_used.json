@@ -1,5 +1,5 @@
 {
-    "usages": [
+    "coding": [
         {
             "name": "Python",
             "id": "p",
@@ -54,6 +54,23 @@
             "name": "OpenGL",
             "id": "o",
             "icon": "opengl.svg"
+        }
+    ],
+    "tooling": [
+        {
+            "name": "GitHub",
+            "id": "g",
+            "icon": "github_dark.svg"
+        },
+        {
+            "name": "Vscodium",
+            "id": "v",
+            "icon": "vscodium.png"
+        },
+        {
+            "name": "Intellij",
+            "id": "i",
+            "icon": "intellij.svg"
         }
     ]
 }

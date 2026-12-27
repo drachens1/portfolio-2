@@ -18,6 +18,12 @@
 		cellIndex: number;
 	}
 
+	const mosaicAssetUrls = import.meta.glob('/src/lib/assets/mosaics/optimised/*.mp4', {
+		eager: true,
+		query: '?url',
+		import: 'default'
+	}) as Record<string, string>;
+
 	let viewport = $state({ width: 1280, height: 720 });
 	let hasMeasuredViewport = $state(false);
 	let projects = $derived(projectStore.projects);
@@ -111,19 +117,12 @@
 
 	const COLS = $derived(Math.max(1, activeLayout?.columns ?? fallbackGrid.columns));
 	const rows = $derived(Math.max(1, activeLayout?.rows ?? fallbackGrid.rows));
-	const mosaicWidth = $derived(
-		Math.max(1, COLS * settings.tile_width + Math.max(0, COLS - 1) * settings.tile_gap_x)
-	);
-	const mosaicHeight = $derived(
-		Math.max(1, rows * settings.tile_height + Math.max(0, rows - 1) * settings.tile_gap_y)
-	);
-
-	const gapXPercent = $derived(((settings.tile_gap_x / mosaicWidth) * 100).toFixed(4));
-	const gapYPercent = $derived(((settings.tile_gap_y / mosaicHeight) * 100).toFixed(4));
 
 	let mosaicSrc = $derived(
 		hasMeasuredViewport && matchedPreset
-			? `/videos/mosaic-grid-${matchedPreset.preset.width}x${matchedPreset.preset.height}.mp4`
+			? mosaicAssetUrls[
+					`/src/lib/assets/mosaics/optimised/mosaic-grid-${matchedPreset.preset.width}x${matchedPreset.preset.height}.mp4`
+				]
 			: undefined
 	);
 
@@ -138,11 +137,12 @@
 			}
 			hasMeasuredViewport = true;
 		};
-
 		window.addEventListener('resize', updateViewport);
 		updateViewport();
 
-		return () => window.removeEventListener('resize', updateViewport);
+		return () => {
+			window.removeEventListener('resize', updateViewport);
+		};
 	});
 
 	function cleanVideoName(rawPath: string): string | null {
@@ -171,7 +171,7 @@
 			const name = cleanVideoName(raw);
 			if (name && !seen.has(name)) {
 				seen.add(name);
-				srcs.push(`/videos/${name}`);
+				srcs.push(`/videos/optimised/${name}`);
 			}
 		}
 
@@ -239,7 +239,7 @@
 	});
 </script>
 
-<div class="mini-container" style={`aspect-ratio: ${mosaicWidth} / ${mosaicHeight};`}>
+<div class={`mini-container cols-${COLS} rows-${rows}`}>
 	{#if mosaicSrc}
 		{#key mosaicSrc}
 			<video
@@ -251,35 +251,34 @@
 				playsinline
 				autoplay
 				preload="metadata"
-				style="object-position: top left;"
 			></video>
 		{/key}
 	{/if}
 
 	<div
-		class="hover-grid"
+		class={`hover-grid cols-${COLS} rows-${rows}`}
 		role="group"
 		aria-label="Project video mosaic links"
-		style={`grid-template-columns: repeat(${COLS}, minmax(0, 1fr)); grid-template-rows: repeat(${rows}, minmax(0, 1fr)); column-gap: ${gapXPercent}%; row-gap: ${gapYPercent}%;`}
 		onpointerleave={handleCellLeave}
 	>
 		{#each cells as cell (cell.cellIndex)}
-			{@const isHovered = hoveredCell === cell.cellIndex}
-
 			<a
 				href={`/project/${encodeURIComponent(cell.project.url_name)}`}
-				class="mini-project"
-				class:is-hovered={isHovered}
-				class:is-first-column={cell.cellIndex % COLS === 0}
-				class:is-last-column={cell.cellIndex % COLS === COLS - 1}
+				class={{
+					'mini-project': true,
+					[`cell-column-${(cell.cellIndex % COLS) + 1}`]: true,
+					[`cell-row-${Math.floor(cell.cellIndex / COLS) + 1}`]: true,
+					'is-hovered': hoveredCell === cell.cellIndex,
+					'is-first-column': cell.cellIndex % COLS === 0,
+					'is-last-column': cell.cellIndex % COLS === COLS - 1
+				}}
 				aria-label={`View ${cell.project.name} project`}
 				data-cell-index={cell.cellIndex}
-				style={`grid-column: ${(cell.cellIndex % COLS) + 1}; grid-row: ${Math.floor(cell.cellIndex / COLS) + 1};`}
 				onpointerenter={() => handleCellEnter(cell.cellIndex, cell.videos)}
 				onfocus={() => handleCellEnter(cell.cellIndex, cell.videos)}
 				onblur={handleCellLeave}
 			>
-				{#if isHovered && cell.activeVideoSrc}
+				{#if hoveredCell === cell.cellIndex && cell.activeVideoSrc}
 					<div class="hover-video" transition:scale={{ duration: 220, start: 0.9 }}>
 						<div class="hover-video-frame">
 							<video

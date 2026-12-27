@@ -8,7 +8,7 @@
     <meta
         name="description"
         content={projectStore.person
-            ? `Explore ${projectStore.person.name}'s portfolio of projects and technologies. ${projectStore.person.role}.`
+            ? `Explore ${projectStore.person.role} ${projectStore.person.name}'s portfolio of projects.`
             : 'Explore a personal portfolio of projects, skills, and background.'}
     />
 </svelte:head>

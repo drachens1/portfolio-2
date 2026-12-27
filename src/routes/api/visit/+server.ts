@@ -2,6 +2,8 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { recordVisit } from '#lib/server/analytics.ts';
 
+export const prerender = false;
+
 const projectPath = /^\/project\/[A-Za-z0-9._~%-]{1,120}$/;
 const sessionIdPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

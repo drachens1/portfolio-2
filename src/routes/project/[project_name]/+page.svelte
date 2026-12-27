@@ -53,7 +53,7 @@
 		{#if displayedUsages.length > 0}
 			<ul class="project-usages" aria-label="Technologies used for {project.name}">
 				{#each displayedUsages as usage (usage.name)}
-					<UsedComp {usage} />
+					<UsedComp {usage} interactable = {false} />
 				{/each}
 			</ul>
 		{/if}
@@ -64,6 +64,9 @@
 					alt={project.name}
 					width="1216"
 					height="760"
+					loading="eager"
+					fetchpriority="high"
+					decoding="async"
 				/>
 			{:else}
 				<div class="project-image-placeholder" aria-hidden="true"></div>
@@ -103,15 +106,3 @@
 		<h1>Project not found</h1>
 	</div>
 {/if}
-
-<style>
-	.project-usages {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 0.5rem;
-		margin: 1rem 0;
-		padding: 0;
-		list-style: none;
-	}
-</style>

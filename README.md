@@ -70,6 +70,8 @@ This project-owned entrypoint delegates to the adapter-node server in `build/ind
 
 Portfolio content is bundled from the JSON files in `src/lib/data/`. Edit those source files and rebuild with `npm run build`; changes are not reloaded from disk at runtime.
 
-For a new project, add its images and videos to the corresponding static asset directories, then update `src/lib/data/projects.json`; update `src/lib/data/project_layout.json` too to place its videos in the home mosaic.
+For a new project, add its images and project videos to the corresponding static asset directories, then update `src/lib/data/projects.json`; update `src/lib/data/project_layout.json` too to place its videos in the home mosaic. Add or replace home mosaic presets in `src/lib/assets/mosaics/` so Vite can emit content-hashed URLs for long-lived caching.
 
-Project images are converted to 1216×760 WebP files for the site’s 16:10 image frames. Conversion runs automatically before `npm run dev`, `npm run build`, and `npm start`. If you add images to `build/client/images/` while the server is already running, run `npm run images:compress -- build/client/images` before updating the project data.
+Project images are converted to 1216×760 WebP files for the site’s 16:10 image frames before `npm run dev` and `npm run build`. Vite emits them as content-hashed assets with long-lived immutable caching, so replacing an image and rebuilding produces a fresh URL. Add or replace source images in `static/images/` and rebuild to publish the changes. Technology icons are Vite assets in `src/lib/assets/icons/` and receive the same caching behavior.
+
+Project preview videos and home mosaic presets are encoded as H.264 MP4 files in `optimised/` subdirectories before `npm run dev` and `npm run build`. This requires FFmpeg with `libx264` available on `PATH`. Source videos remain unchanged; outputs are refreshed when their source is newer, or with `npm run videos:optimise -- --force`.

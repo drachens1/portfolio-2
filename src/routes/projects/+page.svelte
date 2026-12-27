@@ -41,7 +41,7 @@
 				rowTops.push(top);
 			}
 
-			card.style.setProperty("--row-delay", `${row * 140}ms`);
+			card.classList.add(`row-delay-${row}`);
 		}
 
 		projectsGrid.classList.add("is-ready");
@@ -51,13 +51,15 @@
 
 <svelte:head>
 	<title>Projects | Tom Ponton</title>
-	<meta name="description" content="Browse selected software projects, explore their details, and see the tools and technologies used." />
+	<meta name="description" content="Browse selected software projects, explore their details, and see the tools used." />
 </svelte:head>
+
+<h1 class="center-text projects-title">Projects</h1>
 
 <section class="used-page">
 	<ul class="usages-grid" aria-label="Tools and technologies I've used">
 		{#each projectStore.usages as usage (usage.name)}
-			<UsedComp {usage} />
+			<UsedComp {usage} interactable={true} />
 		{/each}
 	</ul>
 </section>
@@ -69,32 +71,16 @@
 {/if}
 
 <div class="projects" bind:this={projectsGrid}>
-	{#each visibleProjects as project (project.url_name)}
+	{#each visibleProjects as project, index (project.url_name)}
 		<div
 			class="project-grid-item"
 			animate:flip={{ duration: prefersReducedMotion ? 0 : 650, easing: cubicOut }}
 			in:fade={{ duration: prefersReducedMotion ? 0 : 180 }}
 		>
-			<ProjectComp {project} />
+			<ProjectComp {project} prioritizeImage={index === 0} />
 		</div>
 	{/each}
 	{#if visibleProjects.length === 0}
 		<p>No projects use this technology yet.</p>
 	{/if}
 </div>
-
-<style>
-	.used-page {
-		width: min(64rem, calc(100% - 2rem));
-		margin: clamp(2rem, 6vw, 5rem) auto 0;
-	}
-
-	.usages-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
-		gap: 0.5rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-</style>

@@ -1,9 +1,34 @@
 {
     "name": "Tom Ponton",
     "role": "Student",
-    "description": "My name is tom Ig",
-    "related_info": {
+    "tagline": "Aspiring to do whatever",
+    "description": [
+        "hi",
+        "bye"
+    ],
+    "location": "UK",
+    "current": [
+        "horsey_zoney",
+        "school_database"
+    ],
+    "favourites": [
+        "bayograde",
+        "acorporateworld"
+    ],
+    "links": {
         "email": "tpontont@gmail.com",
         "github": "https://github.com/drachens1"
+    },
+    "skills": {
+        "primary": [
+            "r",
+            "tj",
+            "t"
+        ],
+        "tooling": [
+            "g",
+            "v",
+            "i"
+        ]
     }
 }

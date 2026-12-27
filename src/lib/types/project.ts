@@ -60,9 +60,3 @@ export interface ProjectSize {
 export interface ProjectLayout {
 	screens: Record<string, ProjectSize>;
 }
-
-export interface Used {
-    name: string,
-    id: string,
-    icon: string,
-}
