@@ -10,6 +10,7 @@
 	import VisitTracker from '#lib/components/VisitTracker.svelte';
 	import '../app.css';
 	import Top from '#lib/components/Top.svelte';
+	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	
 	let { children }: LayoutProps = $props();
 
@@ -33,7 +34,7 @@
 				class="brand-github"
 				aria-label={`${projectStore.person.name} on GitHub`}
 			>
-				<img src={github_dark} class="icon" alt="" />
+				<img src={github_dark} class="icon github-icon" alt="" />
 			</a>
 		{/if}
 	</div>
@@ -43,7 +44,9 @@
 		<a href="/about">About</a>
 	</nav>
 
-	<div class="spacer" aria-hidden="true"></div>
+	<div class="header-actions">
+		<ThemeToggle />
+	</div>
 </header>
 
 <main id="main-content">
@@ -52,3 +55,9 @@
 
 <VisitTracker />
 <Top />
+
+<style>
+	.header-actions {
+		justify-self: end;
+	}
+</style>

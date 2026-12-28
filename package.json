@@ -8,9 +8,9 @@
 	},
 	"scripts": {
 		"dev": "vite dev",
-		"predev": "npm run images:compress -- static/images && npm run videos:optimise",
+		"predev": "npm run images:compress -- src/lib/assets/images && npm run videos:optimise",
 		"build": "vite build",
-		"prebuild": "npm run images:compress -- static/images && npm run videos:optimise",
+		"prebuild": "npm run images:compress -- src/lib/assets/images && npm run videos:optimise",
 		"start": "node server.js",
 		"preview": "vite preview",
 		"images:compress": "node scripts/compress-images.js",

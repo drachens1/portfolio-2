@@ -30,7 +30,16 @@
         projectStore.selected_usage_id?.toLowerCase() === usage.id.toLowerCase() ? null : usage.id;
     }}
   >
-    <img src={getUsageIconUrl(usage.icon)} alt="" title={usage.name} width="40" height="40" loading="lazy" decoding="async" />
+    <img
+      src={getUsageIconUrl(usage.icon)}
+      class={{ 'github-icon': usage.icon === 'github_dark.svg' }}
+      alt=""
+      title={usage.name}
+      width="40"
+      height="40"
+      loading="lazy"
+      decoding="async"
+    />
   </button>
   </li>
 {:else}
@@ -45,7 +54,16 @@
       aria-label="Filter projects by {usage.name}"
       aria-pressed={projectStore.selected_usage_id?.toLowerCase() === usage.id.toLowerCase()}
     >
-      <img src={getUsageIconUrl(usage.icon)} alt="" title={usage.name} width="40" height="40" loading="lazy" decoding="async" />
+      <img
+        src={getUsageIconUrl(usage.icon)}
+        class={{ 'github-icon': usage.icon === 'github_dark.svg' }}
+        alt=""
+        title={usage.name}
+        width="40"
+        height="40"
+        loading="lazy"
+        decoding="async"
+      />
     </button>
   </li>
 {/if}

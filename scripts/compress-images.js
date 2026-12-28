@@ -2,10 +2,8 @@ import { readdir, mkdir, stat } from 'node:fs/promises';
 import { basename, extname, resolve } from 'node:path';
 import sharp from 'sharp';
 
-const sourceDirectory = resolve(process.argv[2] ?? 'static/images');
-const defaultOutputDirectory = sourceDirectory === resolve('static/images')
-	? resolve('src/lib/assets/images/optimised')
-	: resolve(sourceDirectory, 'optimised');
+const sourceDirectory = resolve(process.argv[2] ?? 'src/lib/assets/images');
+const defaultOutputDirectory = resolve(sourceDirectory, 'optimised');
 const outputDirectory = resolve(process.argv[3] ?? defaultOutputDirectory);
 const supportedExtensions = new Set(['.avif', '.jpeg', '.jpg', '.png', '.svg', '.tif', '.tiff', '.webp']);
 const entries = await readdir(sourceDirectory, { withFileTypes: true });

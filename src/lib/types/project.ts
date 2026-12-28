@@ -54,9 +54,10 @@ export type ProjectCellTuple = readonly [projectIndex: number, videoIndex: numbe
 export interface ProjectSize {
 	columns: number;
 	rows: number;
-	cells: Array<ProjectCellTuple | null>;
+	cells?: Array<ProjectCellTuple | null>;
 }
 
 export interface ProjectLayout {
 	screens: Record<string, ProjectSize>;
+	cells: Array<ProjectCellTuple | null>;
 }

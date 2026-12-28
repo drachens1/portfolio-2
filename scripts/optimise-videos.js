@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { readdir, mkdir, rename, rm, stat } from 'node:fs/promises';
 import { basename, extname, resolve } from 'node:path';
 
-const defaultSourceDirectories = ['static/videos', 'src/lib/assets/mosaics'];
+const defaultSourceDirectories = ['src/lib/assets/videos'];
 const requestedDirectories = process.argv.slice(2).filter((argument) => argument !== '--force');
 const sourceDirectories = (requestedDirectories.length ? requestedDirectories : defaultSourceDirectories).map(
 	(directory) => resolve(directory)

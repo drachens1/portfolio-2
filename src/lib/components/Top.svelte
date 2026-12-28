@@ -30,16 +30,16 @@
     right: 1.25rem;
     bottom: 1.25rem;
     padding: 0.6rem 0.9rem;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--floating-border);
     border-radius: 999px;
-    background: #ffffff;
-    color: #111827;
+    background: var(--floating-background);
+    color: var(--floating-foreground);
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     z-index: 40;
   }
 
   .floating-top:hover {
-    background: #f9fafb;
+    background: var(--floating-hover);
   }
 </style>

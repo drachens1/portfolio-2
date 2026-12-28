@@ -18,14 +18,35 @@
 		cellIndex: number;
 	}
 
-	const mosaicAssetUrls = import.meta.glob('/src/lib/assets/mosaics/optimised/*.mp4', {
+	const videoAssetUrls = import.meta.glob('/src/lib/assets/videos/optimised/*.mp4', {
 		eager: true,
 		query: '?url',
 		import: 'default'
 	}) as Record<string, string>;
+	const themedMosaicPresets = new Set([
+		'1024x768',
+		'1280x720',
+		'1280x800',
+		'1366x768',
+		'1440x900',
+		'1536x864',
+		'1600x900',
+		'1920x1080',
+		'2560x1440',
+		'3840x2160',
+		'360x800',
+		'390x844',
+		'414x896',
+		'768x1024',
+		'800x1280',
+		'800x360',
+		'844x390',
+		'896x414'
+	]);
 
 	let viewport = $state({ width: 1280, height: 720 });
 	let hasMeasuredViewport = $state(false);
+	let theme = $state<'light' | 'dark'>('dark');
 	let projects = $derived(projectStore.projects);
 	let settings = $derived(projectStore.project_settings);
 	let layoutManifest = $derived(projectStore.project_layout);
@@ -118,17 +139,31 @@
 	const COLS = $derived(Math.max(1, activeLayout?.columns ?? fallbackGrid.columns));
 	const rows = $derived(Math.max(1, activeLayout?.rows ?? fallbackGrid.rows));
 
-	let mosaicSrc = $derived(
-		hasMeasuredViewport && matchedPreset
-			? mosaicAssetUrls[
-					`/src/lib/assets/mosaics/optimised/mosaic-grid-${matchedPreset.preset.width}x${matchedPreset.preset.height}.mp4`
-				]
-			: undefined
-	);
+	let mosaicSrc = $derived.by(() => {
+		if (!hasMeasuredViewport || !matchedPreset) return undefined;
+
+		const { width, height } = matchedPreset.preset;
+		const presetName = `${width}x${height}`;
+		if (!themedMosaicPresets.has(presetName)) return undefined;
+
+		return videoAssetUrls[
+			`/src/lib/assets/videos/optimised/mosaic-grid-${presetName}-${theme}.mp4`
+		];
+	});
 
 	let hoveredCell = $state<number | null>(null);
 
 	onMount(() => {
+		const updateTheme = () => {
+			theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+		};
+		const themeObserver = new MutationObserver(updateTheme);
+		themeObserver.observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ['data-theme']
+		});
+		updateTheme();
+
 		const updateViewport = () => {
 			const nextViewport = { width: window.innerWidth, height: window.innerHeight };
 			if (nextViewport.width !== viewport.width || nextViewport.height !== viewport.height) {
@@ -142,6 +177,7 @@
 
 		return () => {
 			window.removeEventListener('resize', updateViewport);
+			themeObserver.disconnect();
 		};
 	});
 
@@ -170,8 +206,11 @@
 		for (const raw of videos) {
 			const name = cleanVideoName(raw);
 			if (name && !seen.has(name)) {
+				const videoUrl = videoAssetUrls[`/src/lib/assets/videos/optimised/${name}`];
+				if (!videoUrl) continue;
+
 				seen.add(name);
-				srcs.push(`/videos/optimised/${name}`);
+				srcs.push(videoUrl);
 			}
 		}
 
@@ -210,11 +249,12 @@
 	let cells = $derived.by<MosaicCell[]>(() => {
 		if (!activeLayout || deduplicatedProjects.length === 0) return [];
 
-		const maxCells = Math.min(activeLayout.cells.length, COLS * rows);
+		const layoutCells = activeLayout.cells ?? layoutManifest.cells;
+		const maxCells = Math.min(layoutCells.length, COLS * rows);
 		const result: MosaicCell[] = [];
 
 		for (let cellIndex = 0; cellIndex < maxCells; cellIndex++) {
-			const slot = activeLayout.cells[cellIndex];
+			const slot = layoutCells[cellIndex];
 			if (!slot) continue;
 
 			const [projectIndex, videoIndex] = slot;

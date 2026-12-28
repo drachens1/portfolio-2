@@ -123,8 +123,8 @@
 	.about-skills,
 	.about-projects {
 		padding: 1.25rem;
-		background-color: rgba(0, 0, 0, 0.16);
-		border: 1px solid rgba(255, 255, 255, 0.16);
+		background-color: var(--surface-muted);
+		border: 1px solid var(--surface-border);
 		border-radius: 1rem;
 	}
 
@@ -170,7 +170,7 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.5rem 0.75rem;
-		border: 1px solid rgba(255, 255, 255, 0.16);
+		border: 1px solid var(--surface-border);
 		border-radius: 999px;
 	}
 

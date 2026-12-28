@@ -9,6 +9,8 @@ node_modules
 /.svelte-kit
 /build
 
+/optimised
+
 # OS
 .DS_Store
 Thumbs.db
@@ -26,4 +28,5 @@ vite.config.ts.timestamp-*
 # Private analytics data
 /analytics-data/
 /static/images/optimized/
+/src/lib/assets/videos/optimised/
 /src/lib/assets/images/optimised/
