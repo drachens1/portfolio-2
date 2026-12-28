@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Used } from "#lib/types/project.ts";
+  import type { Used } from "#lib/types/used.ts";
   import { getUsageIconUrl } from "#lib/images.ts";
   import { projectStore } from "#lib/stores/projectStore.svelte.ts";
 
@@ -57,7 +57,7 @@
       <img
         src={getUsageIconUrl(usage.icon)}
         class={{ 'github-icon': usage.icon === 'github_dark.svg' }}
-        alt=""
+        alt={usage.name}
         title={usage.name}
         width="40"
         height="40"

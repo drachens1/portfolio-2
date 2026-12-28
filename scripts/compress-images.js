@@ -15,7 +15,8 @@ await mkdir(outputDirectory, { recursive: true });
 
 for (const entry of sourceFiles) {
 	const sourcePath = resolve(sourceDirectory, entry.name);
-	const outputPath = resolve(outputDirectory, `${basename(entry.name)}.webp`);
+	const imageName = basename(entry.name, extname(entry.name));
+	const outputPath = resolve(outputDirectory, `${imageName}.webp`);
 	const sourceSize = (await stat(sourcePath)).size;
 	await sharp(sourcePath)
 		.rotate()

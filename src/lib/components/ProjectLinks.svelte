@@ -32,7 +32,7 @@
 				aria-label={link.title ? `${link.title} GitHub repository` : `GitHub repository for ${project.name}`}
 				title={link.title ?? project.name}
 			>
-				<img src={github_dark} class="icon github-icon" alt="" />
+				<img src={github_dark} class="icon github-icon" alt=" " />
 				{#if link.title}<span>{link.title}</span>{/if}
 			</a>
 		{/each}

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import favicon16 from '#lib/assets/favicons/favicon-16x16.png';
-	import favicon32 from '#lib/assets/favicons/favicon-32x32.png';
+	import faviconSvg from '#lib/assets/favicons/favicon.svg';
+	import favicon96 from '#lib/assets/favicons/favicon-96x96.png';
 	import appleTouchIcon from '#lib/assets/favicons/apple-touch-icon.png';
 	import faviconIco from '#lib/assets/favicons/favicon.ico';
 	import github_dark from '#lib/assets/github_dark.svg';
@@ -17,10 +17,10 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" type="image/png" sizes="32x32" href={favicon32} />
-	<link rel="icon" type="image/png" sizes="16x16" href={favicon16} />
+	<link rel="icon" type="image/svg+xml" href={faviconSvg} />
+	<link rel="icon" type="image/png" sizes="96x96" href={favicon96} />
 	<link rel="shortcut icon" href={faviconIco} />
-	<link rel="apple-touch-icon" href={appleTouchIcon} />
+	<link rel="apple-touch-icon" sizes="180x180" href={appleTouchIcon} />
 	<link rel="canonical" href={`https://tomponton.co.uk${page.url.pathname}`} />
 </svelte:head>
 
@@ -56,8 +56,6 @@
 <VisitTracker />
 <Top />
 
-<style>
-	.header-actions {
-		justify-self: end;
-	}
-</style>
+<footer>
+	<p>© Tom Ponton</p>
+</footer>

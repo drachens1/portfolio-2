@@ -21,7 +21,9 @@
 		{#if project.image[0]}
 			<div class="project-image-frame">
 				<img
-					src={getCompressedImageUrl(project.image[0])}
+					src={getCompressedImageUrl(
+						typeof project.image[0] === 'string' ? project.image[0] : project.image[0].src
+					)}
 					alt={project.name}
 					width="1216"
 					height="760"

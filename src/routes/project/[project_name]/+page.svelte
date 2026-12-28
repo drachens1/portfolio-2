@@ -12,6 +12,13 @@
 		project ? projectStore.get_usages_for_project(project) : []
 	);
 	let current_image_index = $state(0);
+	let currentImage = $derived(project?.image[current_image_index]);
+	let currentImageSrc = $derived(
+		typeof currentImage === 'string' ? currentImage : currentImage?.src
+	);
+	let currentImageMetadata = $derived(
+		typeof currentImage === 'object' ? currentImage : undefined
+	);
 	let max_index = $derived((project?.image.length ?? 1) - 1);
 	let not_single_image = $derived((project?.image.length ?? 1) !== 1);
 
@@ -41,7 +48,7 @@
 	<meta
 		name="description"
 		content={project
-			? project.description || `Explore ${project.name}, a project by ${projectStore.person?.name ?? 'the portfolio owner'}.`
+			? project.description.join(' ').trim() || `Explore ${project.name}, a project by ${projectStore.person?.name ?? 'the portfolio owner'}.`
 			: 'Explore a portfolio project, including its details, images, and technologies.'}
 	/>
 </svelte:head>
@@ -58,10 +65,10 @@
 			</ul>
 		{/if}
 		<div class="project-detail-media">
-			{#if project.image[current_image_index]}
+			{#if currentImageSrc}
 				<img
-					src={getCompressedImageUrl(project.image[current_image_index])}
-					alt={project.name}
+					src={getCompressedImageUrl(currentImageSrc)}
+					alt={currentImageMetadata?.alt ?? project.name}
 					width="1216"
 					height="760"
 					loading="eager"
@@ -80,26 +87,39 @@
 					&gt;
 				</button>
 			{/if}
+			{#if currentImageMetadata?.description}
+				<div class="project-image-caption">
+					<p class="project-image-caption-pill">{currentImageMetadata.description}</p>
+				</div>
+			{/if}
 		</div>
 
-			{#if not_single_image}
-				<div class="gallery">
-					{#each project.image as image, index}
-						<button type="button" class="gallery-img-btn" onclick={() => set_current_gallery_image(index)}>
-							<img
-								src={getCompressedImageUrl(image)}
-								class="gallery-img"
-								alt={project.name}
-								width="1216"
-								height="760"
-								loading="lazy"
-								decoding="async"
-							/>
-						</button>
-					{/each}
-				</div>
+		{#if not_single_image}
+			<div class="gallery">
+				{#each project.image as image, index}
+					<button
+						type="button"
+						class="gallery-img-btn"
+						onclick={() => set_current_gallery_image(index)}
+					>
+						<img
+							src={getCompressedImageUrl(typeof image === 'string' ? image : image.src)}
+							class="gallery-img"
+							alt={typeof image === 'string' ? project.name : image.alt ?? project.name}
+							width="1216"
+							height="760"
+							loading="lazy"
+							decoding="async"
+						/>
+					</button>
+				{/each}
+			</div>
 		{/if}
-		<p class="project-description">{project.description}</p>
+		<div class="project-description">
+			{#each project.description as description}
+				<p>{description}</p>
+			{/each}
+		</div>
 	</div>
 {:else}
 	<div class="not-found">

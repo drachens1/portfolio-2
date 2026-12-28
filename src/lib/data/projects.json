@@ -15,7 +15,11 @@
                 }
             ],
             "image": [
-                "bayograde.png"
+                {
+                    "alt": "Minecraft image, containing red and green troops, where some are shooting at each other and a bunch of factories on gold.",
+                    "src": "bayograde",
+                    "description": "Original promo image, without fog of war, where the red troops are the enemy, and green are yours, and a bunch of factories producing goods."
+                }
             ],
             "videos": [
                 "bayograde-clips-seg1.mp4",
@@ -25,7 +29,10 @@
                 "bayograde-clips-seg5.mp4",
                 "bayograde-clips-seg6.mp4"
             ],
-            "description": ""
+            "description": [
+                "Bayograde is",
+                "apples"
+            ]
         },
         {
             "name": "ACorporateWorld",
@@ -40,15 +47,42 @@
                 }
             ],
             "image": [
-                "acorporateworld.png",
-                "corporate_menu.png",
-                "corporate_old.png"
+                {
+                    "alt": "3d Map of the real world with various terrain colouring.",
+                    "src": "acorporateworld",
+                    "description": "3D map of the world, with mountains colouring and some testing of biomes in europe although they aren't accurate."
+                },
+                {
+                    "alt": "Menu, with start, new, load, settings, mods and a quit button, in a holographic way where the new button is hovered. Also a changelogs panel hovering above.",
+                    "src": "corporate_menu",
+                    "description": "A bunch of menu buttons in the world space (why? because its cool!, also means I don't have to handle window sizing with UI)."
+                },
+                {
+                    "alt": "3D holographic world map with planes and ships going along lines between red nodes.",
+                    "src": "corporate_old",
+                    "description": "Different flights and shipping routes connecting the different distribution hubs, if the distribution mode is toggled on, where the location of the 3D models are how close the shipment is to complete."
+                },
+                {
+                    "alt": "A 2d map on a 3d table, with a holographic map, where one province is hovered.",
+                    "src": "corporate_world",
+                    "description": "Holographic countries with gaps between them to represent their borders, and they smoothly go up, you are also inside of an office / meeting room to make the game more immersive."
+                },
+                {
+                    "alt": "Colourful map, with terrain below coloured country regions, inside of a frame and 3D.",
+                    "src": "corporate_oldest_country",
+                    "description": "A old fashioned map with different countries represented by their colours, where each of them are hoverable and the terrain is vaguely visible below, and its in a frame."
+                },
+                {
+                    "alt": "Map with terrain colouring where the poles are icier inside of a frame and 3D, with ocean depth.",
+                    "src": "corporate_world_oldest",
+                    "description": "A map where I made it so the closer to the center line you are the sandier / warmier the biome and with a frame to make it more stylised."
+                }
             ],
             "videos": [
                 "acorporate-seg1.mp4",
                 "acorporate-seg2.mp4"
             ],
-            "description": "I dont think this should be in this colour"
+            "description": []
         },
         {
             "name": "ACorporateWorld Builder",
@@ -66,12 +100,21 @@
                 }
             ],
             "image": [
-                "acorporatebuilder.png"
+                {
+                    "alt": "Product cards, displaying features, production methods and recipes in different broad markets, where silicon is a recipe in a chip.",
+                    "src": "acorporatebuilder",
+                    "description": "The electronics broad market, creates a chainwhere silicon can be used to build silicon chips, you can also add buildings, country names, names and so on..."
+                },
+                {
+                    "alt": "Simple text inputs, and buttons, with also input numbers, the inputs are name, max level, icon and model.",
+                    "src": "corporate_world_builder",
+                    "description": "The original way just to create the building types in a fairly simple and easy to use format."
+                }
             ],
             "videos": [
                 "acorporatebuilder.mp4"
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "Tmail",
@@ -90,13 +133,17 @@
                 }
             ],
             "image": [
-                "tmail.png"
+                {
+                    "alt": "An email inbox showing various emails, and who sent them, with an email already being hovered.",
+                    "src": "tmail",
+                    "description": "The blue circle, shows you what emails are unread and everything has smooth animations when you scroll, open and close emails. It also lets you save the contacts."
+                }
             ],
             "videos": [
                 "tmail.mp4"
             ],
             "site": "https://mail.tomponton.co.uk/",
-            "description": ""
+            "description": []
         },
         {
             "name": "Baron Golden",
@@ -109,14 +156,21 @@
                 "hc"
             ],
             "image": [
-                "barongolden.png"
+                {
+                    "alt": "Image displaying 6 squares, with 6 circles / shapes around",
+                    "src": "barongolden",
+                    "description": "The tables, are surrounded by seats where the neutral is the gray circle and each competitor has a different shape and colour."
+                }
             ],
             "github": [
+                {
+                    "url": "https://github.com/drachens1/baron-golden"
+                }
             ],
             "videos": [
                 
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "Intellij Run",
@@ -130,12 +184,16 @@
                 }
             ],
             "image": [
-                "intellij.png"
+                {
+                    "alt": "Screenshot of code inside of vscodium.",
+                    "src": "intellij",
+                    "description": "It allowed me to do the lovely green background and rounded edges aswell as my run arrow, and much more also is the reason you can see the VSCodiumn installation is corrupt UI."
+                }
             ],
             "videos": [
                 "intellijrun.mp4"
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "School Database",
@@ -158,12 +216,16 @@
                 }
             ],
             "image": [
-                "schooldatabase.png"
+                {
+                    "alt": "Displays 5 different tables, inside of table groups, the customer information and products groups.",
+                    "src": "schooldatabase",
+                    "description": "The nicely coloured tables, which are all clickable and take you to a zoomed in version, also the position is automatically generated and hopefully this will offer a nice user interface."
+                }
             ],
             "videos": [
                 
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "Wallpaper",
@@ -188,13 +250,17 @@
                 }
             ],
             "image": [
-                "wallpaper.png"
+                {
+                    "alt": "A navy/dark blue background with a daily wallpaper title, with an upload button and a bunch of images below, with one saying today and anoither saying tomorrow.",
+                    "src": "wallpaper",
+                    "description": "The wallpapers in this are ones that I thought may be cool but not amasing, also in hindsight I should have made it clean the names, where once you click upload you just drag an image."
+                }
             ],
             "videos": [
                 "wallpaper.mp4"
             ],
             "site": "https://wallpaper.tomponton.co.uk/",
-            "description": ""
+            "description": []
         },
         {
             "name": "Portfolio 2",
@@ -206,7 +272,11 @@
             ],
             "site": "https://tomponton.co.uk/",
             "image": [
-                "portfolio.png"
+                {
+                    "alt": "Screenshot of the homepage of this website",
+                    "src": "portfolio",
+                    "description": "The mosaic has since changed and so has the website a bit, because I keep messing with it, at first the mosaic was random and now I set it manually in a Json."
+                }
             ],
             "github": [
                 {
@@ -214,7 +284,7 @@
                 }
             ],
             "videos": [],
-            "description": ""
+            "description": []
         },
         {
             "name": "YT Blocker",
@@ -223,7 +293,13 @@
                 "tj",
                 "hc"
             ],
-            "image": [],
+            "image": [
+                {
+                    "alt": "YT shorts are blocked text and a return button",
+                    "src": "yt",
+                    "description": "YT Shorts completely blocked and well the button works."
+                }
+            ],
             "github": [
                 {
                     "url": "https://github.com/drachens1/YT-Blocker"
@@ -232,7 +308,7 @@
             "videos": [
                 
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "Top Down School",
@@ -241,7 +317,11 @@
                 "p"
             ],
             "image": [
-                "topdownschool.png"
+                {
+                    "alt": "Green square with gray squaresw on and blue circles with lighter gray areas around the circles and a white circle, also some buttons.",
+                    "src": "topdownschool",
+                    "description": "Light green areas that show the vision cones of the troops, and the white is the selected troop, also with buildings that block the vision of the troops and you can interact with buttons to order the troops to do things."
+                }
             ],
             "github": [
                 {
@@ -251,7 +331,7 @@
             "videos": [
                 
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "Rustified World Peace",
@@ -261,8 +341,10 @@
                 "w"
             ],
             "image": [
-                "rustifiedworldpeace.png",
-                "rustifiedworld.png"
+                "rustifiedworldpeace",
+                "world_peace",
+                "rustifiedworld",
+                "rustifiedworld2"
             ],
             "github": [
                 {
@@ -272,7 +354,7 @@
             "videos": [
                 
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "Flashcards",
@@ -282,7 +364,10 @@
                 "hc",
                 "tj"
             ],
-            "image": [],
+            "image": [
+                "flashcards_cross_platform",
+                "flashcards"
+            ],
             "github": [
                 {
                     "title": "Cross",
@@ -300,7 +385,7 @@
             "videos": [
                 
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "Bayograde Web",
@@ -310,7 +395,9 @@
                 "hc"
             ],
             "image": [
-                "bayogradeweb.png"
+                "bayogradeweb",
+                "bayograde_web",
+                "bayograde_purchase"
             ],
             "site": "https://bayograde.tomponton.co.uk/",
             "github": [
@@ -321,7 +408,7 @@
             "videos": [
                 
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "Random Engines",
@@ -382,7 +469,7 @@
             "videos": [
                 
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "My Diary",
@@ -405,12 +492,12 @@
                 }
             ],
             "image": [
-                "mydiary.png"
+                "mydiary"
             ],
             "videos": [
                 "mydiary.mp4"
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "Drach Save",
@@ -419,7 +506,7 @@
                 "r"
             ],
             "image": [
-                "drach_save.png"
+                "drach_save"
             ],
             "github": [
                 {
@@ -429,7 +516,7 @@
             "videos": [
                 
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "Mistral CLI",
@@ -438,7 +525,7 @@
                 "r"
             ],
             "image": [
-                "mistral_cli.png"
+                "mistral_cli"
             ],
             "github": [
                 {
@@ -448,7 +535,7 @@
             "videos": [
                 
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "Time Web",
@@ -459,8 +546,8 @@
                 "hc"
             ],
             "image": [
-                "timer.png",
-                "time_light.png"
+                "timer",
+                "time_light"
             ],
             "github": [
                 {
@@ -471,7 +558,7 @@
                 "timer.mp4"
             ],
             "site": "https://time.tomponton.co.uk/",
-            "description": ""
+            "description": []
         },
         {
             "name": "Bus Time",
@@ -481,7 +568,9 @@
                 "hc",
                 "tj"
             ],
-            "image": [],
+            "image": [
+                "bustime"
+            ],
             "github": [
                 {
                     "title": "Server",
@@ -495,7 +584,7 @@
             "videos": [
                 
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "Discord Bot(s)",
@@ -512,7 +601,7 @@
             "videos": [
                 
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "Horsey Zoney",
@@ -521,7 +610,7 @@
                 "r"
             ],
             "image": [
-                "horsey_zoney.png"
+                "horsey_zoney"
             ],
             "github": [
                 {
@@ -531,7 +620,7 @@
             "videos": [
                 
             ],
-            "description": ""
+            "description": []
         },
         {
             "name": "Dummy Emporium",
@@ -542,8 +631,8 @@
                 "tj"
             ],
             "image": [
-                "dummy_emporium.png",
-                "dummy_emporium_products.png"
+                "dummy_emporium",
+                "dummy_emporium_products"
             ],
             "github": [
                 {
@@ -551,7 +640,27 @@
                 }
             ],
             "site": "https://enigma.tomponton.co.uk/",
-            "description": ""
+            "description": []
+        },
+        {
+            "name": "Old Portfolio",
+            "url_name": "old_portfolio",
+            "used": [
+                "r",
+                "hc",
+                "tj"
+            ],
+            "image": [
+                "old_portfolio",
+                "old_portfolio_about"
+            ],
+            "github": [
+                {
+                    "url": "https://github.com/drachens1/Portfolio"
+                }
+            ],
+            "site": "https://oldportfolio.tomponton.co.uk",
+            "description": []
         }
     ]
 }

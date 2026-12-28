@@ -5,10 +5,18 @@ export interface Project {
     url_name: string,
     github?: GithubLink[],
     site?: string,
-    image: string[],
+    image: ProjectImageData[],
     videos?: string[],
+    description: string[],
+}
+
+export interface ProjectImage {
+    alt?: string,
+    src: string,
     description: string,
 }
+
+export type ProjectImageData = string | ProjectImage;
 
 export interface Projects {
     rows: number;

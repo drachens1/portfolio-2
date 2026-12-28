@@ -1,4 +1,5 @@
 <script lang="ts">
+	import tp from '#lib/assets/favicons/favicon.svg';
 	import { projectStore } from '#lib/stores/projectStore.svelte.ts';
 	import { getUsageIconUrl } from '#lib/images.ts';
 	import ProjectComp from '#lib/components/ProjectComp.svelte';
@@ -39,16 +40,19 @@
 <div class="about">
 	<div class="about-intro">
 		<h1>{projectStore.person.name}</h1>
-		<p>{projectStore.person.role}</p>
+		<h2>{projectStore.person.role}</h2>
 		{#each projectStore.person.description as description}
 			<p>{description}</p>
 		{/each}
 	</div>
 	<aside class="about-details">
 		<section class="about-contact" aria-labelledby="contact-heading">
-			<h2 id="contact-heading">Contact me</h2>
-			<a href={`mailto:${person.links.email}`}>{person.links.email}</a>
-			<a href={person.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+			<div>
+				<h2 id="contact-heading">Contact me</h2>
+				<a href={`mailto:${person.links.email}`}>{person.links.email}</a>
+				<a href={person.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+			</div>
+			<img class="about-logo" src={tp} alt="TP logo" width="160" height="160" />
 		</section>
 		<div class="about-skills">
 			<section aria-labelledby="primary-skills-heading">
@@ -112,6 +116,12 @@
 		margin-top: 0;
 	}
 
+	.about-logo {
+		width: clamp(5rem, 10vw, 8rem);
+		height: auto;
+		margin: 0;
+	}
+
 	.about-details {
 		display: flex;
 		flex-direction: column;
@@ -131,6 +141,13 @@
 	.about-contact h2 {
 		margin-top: 0;
 		margin-bottom: 0.75rem;
+	}
+
+	.about-contact {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 1rem;
 	}
 
 	.about-contact a {

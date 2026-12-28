@@ -10,6 +10,13 @@ const sourceImageUrls = import.meta.glob('/src/lib/assets/images/*', {
 	import: 'default'
 }) as Record<string, string>;
 
+const sourceImageUrlsByName = Object.fromEntries(
+	Object.entries(sourceImageUrls).map(([path, url]) => [
+		path.slice(path.lastIndexOf('/') + 1).replace(/\.[^.]+$/, ''),
+		url
+	])
+) as Record<string, string>;
+
 const usageIconUrls = import.meta.glob('/src/lib/assets/icons/*', {
 	eager: true,
 	query: '?url',
@@ -19,7 +26,7 @@ const usageIconUrls = import.meta.glob('/src/lib/assets/icons/*', {
 export function getCompressedImageUrl(imageName: string) {
 	return (
 		compressedImageUrls[`/src/lib/assets/images/optimised/${imageName}.webp`] ??
-		sourceImageUrls[`/src/lib/assets/images/${imageName}`] ??
+		sourceImageUrlsByName[imageName] ??
 		''
 	);
 }
