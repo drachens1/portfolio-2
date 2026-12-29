@@ -30,8 +30,13 @@
                 "bayograde-clips-seg6.mp4"
             ],
             "description": [
-                "Bayograde is",
-                "apples"
+                "This project truly got me into coding and I solo-built the core code that is a minecraft grand strategy server with 209 commits over multiple months. ",
+                "$2What it was:",
+                "A server in minecraft that was built on the Minestom framework (Minestom is basically as barebones as possible but still has packets). The war game itself had two game modes clicks and troops, in troops you could choose the armies and clicks you just click blocks to conquer, there was also research trees, factories that produce good, alliances and much more.",
+                "$2The making of:",
+                "So I use to play a lot of HOI4 and Minecraft, so I wondered how I could bring it into Minecraft and how I would do it differently. This is where the troops originated and the troop designer, that adds up the cost and health, and even influenced organisation in the game. It also has fog of war although this isn't shown in the above image.",
+                "$2Difficulties:",
+                "An issue where troops would take land from the country they are in after a capitulation. The latter was due to the blocks being changed but the underlying assigned countries in the world map were not assigned to the new country. Now this issue was caused by an earlier performance improvement, since it used to be that the blocks would say the country until I realised it would be much quicker to index an array to get the country id's. To fix this all I did was make sure on capitulation the array is updated"
             ]
         },
         {
@@ -341,10 +346,26 @@
                 "w"
             ],
             "image": [
-                "rustifiedworldpeace",
-                "world_peace",
-                "rustifiedworld",
-                "rustifiedworld2"
+                {
+                    "alt": "Blue ocean and coloured countries on a 2D map.",
+                    "src": "rustifiedworldpeace",
+                    "description": "Random noise generated map with one region being hovered and is called mexico."
+                },
+                {
+                    "alt": "Blue ocean and many coloured countries on a 2D map.",
+                    "src": "world_peace",
+                    "description": "Tones of countries including real names, on a random map that has better depth of water."
+                },
+                {
+                    "alt": "3D map but its 2d flat with gaps between regions on a gray board.",
+                    "src": "rustifiedworld",
+                    "description": "Land is one height and all the edges are smoothed / curved, also it has on screen text."
+                },
+                {
+                    "alt": "3D map but its 2d flat with gaps between regions on a gray board and lamp emitting light at the other end.",
+                    "src": "rustifiedworld2",
+                    "description": "Ominous lamp highlighting the map, to make it seem cool."
+                }
             ],
             "github": [
                 {
@@ -365,8 +386,16 @@
                 "tj"
             ],
             "image": [
-                "flashcards_cross_platform",
-                "flashcards"
+                {
+                    "alt": "A login page",
+                    "src": "flashcards_cross_platform",
+                    "description": "Just a simple login page and quite old, don't love this one."
+                },
+                {
+                    "alt": "Flashcards heading, revise button and home, history, settings tabs.",
+                    "src": "flashcards",
+                    "description": "Just a home page where you can start revising and also change to look at your history."
+                }
             ],
             "github": [
                 {
@@ -395,9 +424,21 @@
                 "hc"
             ],
             "image": [
-                "bayogradeweb",
-                "bayograde_web",
-                "bayograde_purchase"
+                {
+                    "alt": "Home / welcome page.",
+                    "src": "bayogradeweb",
+                    "description": "Welcome to bayograde, with some pages and a few buttons on the bottom to navigate."
+                },
+                {
+                    "alt": "Welcome pag, and a join now button.",
+                    "src": "bayograde_web",
+                    "description": "A tank with some troops behind, and a welcome page, sadly the background image was lost to time."
+                },
+                {
+                    "alt": "Thank you purchase page",
+                    "src": "bayograde_purchase",
+                    "description": "Shows the email you can to resolve any issues and the logo which is roman and it thanks."
+                }
             ],
             "site": "https://bayograde.tomponton.co.uk/",
             "github": [
@@ -492,7 +533,11 @@
                 }
             ],
             "image": [
-                "mydiary"
+                {
+                    "alt": "Text input and a button that says select another day, also current diary is todays.",
+                    "src": "mydiary",
+                    "description": "Sorry for most of it being cut off, theres a choice of the day you pick and you can edit it"
+                }
             ],
             "videos": [
                 "mydiary.mp4"
@@ -525,7 +570,11 @@
                 "r"
             ],
             "image": [
-                "mistral_cli"
+                {
+                    "alt": "Code snapshot",
+                    "src": "mistral_cli",
+                    "description": "Just a bunch of code in my main.rs."
+                }
             ],
             "github": [
                 {
@@ -546,8 +595,16 @@
                 "hc"
             ],
             "image": [
-                "timer",
-                "time_light"
+                {
+                    "alt": "Time says 21:06:11 and text saying 20th december 2026, multiple tabs, time, timer and stopwatch.",
+                    "src": "timer",
+                    "description": "Dark mode looks nice and it displays the time and says that it is synced to make sure it is extremely accurate."
+                },
+                {
+                    "alt": "Time says 23:27:14 and text saying 23rd december 2026, multiple tabs, time, timer and stopwatch.",
+                    "src": "time_light",
+                    "description": "Displays the time and says that it is synced to make sure it is extremely accurate."
+                }
             ],
             "github": [
                 {
@@ -569,7 +626,11 @@
                 "tj"
             ],
             "image": [
-                "bustime"
+                {
+                    "alt": "A dropdown stating x14 and a now button below it and a heading called Add",
+                    "src": "bustime",
+                    "description": "Select the bus and then it will expand to say when you arrived with a button."
+                }
             ],
             "github": [
                 {
@@ -610,7 +671,11 @@
                 "r"
             ],
             "image": [
-                "horsey_zoney"
+                {
+                    "alt": "Human standing on green with yellow next to the ocean as beeches.",
+                    "src": "horsey_zoney",
+                    "description": "Player standing in a field of grass, with a build and an inventory, also small trees."
+                }
             ],
             "github": [
                 {
@@ -631,8 +696,16 @@
                 "tj"
             ],
             "image": [
-                "dummy_emporium",
-                "dummy_emporium_products"
+                {
+                    "alt": "Bunch of category buttons and a quote with a heading.",
+                    "src": "dummy_emporium",
+                    "description": "Clickable categories that automatically filters for products in the second image and also the quota is completely random. (I don't know who Omar Khayyam is if they are bad uhh ignore it)"
+                },
+                {
+                    "alt": "Bunch of products in a grid format and a search / filter on the top.",
+                    "src": "dummy_emporium_products",
+                    "description": "The products in a grid format that are filtered and showing their reviews and the cost of purchasing them."
+                }
             ],
             "github": [
                 {
@@ -651,8 +724,16 @@
                 "tj"
             ],
             "image": [
-                "old_portfolio",
-                "old_portfolio_about"
+                {
+                    "alt": "Horizontal rows of images with titles and a projects and about me pages in the header.",
+                    "src": "old_portfolio",
+                    "description": "The carousels would slowly move left in a smooth animation as shown above."
+                },
+                {
+                    "alt": "Introduction, current projects, history, professional goals & work experience and aspiratins categories with paragraphs below them.",
+                    "src": "old_portfolio_about",
+                    "description": "Old about me, please don't read it."
+                }
             ],
             "github": [
                 {

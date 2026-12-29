@@ -34,7 +34,7 @@
 				class="brand-github"
 				aria-label={`${projectStore.person.name} on GitHub`}
 			>
-				<img src={github_dark} class="icon github-icon" alt="" />
+				<img src={github_dark} class="icon github-icon" alt="Github icon" />
 			</a>
 		{/if}
 	</div>

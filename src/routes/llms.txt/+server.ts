@@ -1,6 +1,7 @@
 import type { RequestHandler } from './$types';
 import personData from '#lib/data/person.json';
 import projectData from '#lib/data/projects.json';
+import { getDescriptionText } from '#lib/description.ts';
 
 const siteOrigin = 'https://tomponton.co.uk';
 
@@ -38,7 +39,9 @@ export const GET: RequestHandler = () => {
 
 	const name = text(person.name) || 'Portfolio';
 	const role = text(person.role);
-	const description = text(person.description);
+	const description = Array.isArray(person.description)
+		? getDescriptionText(person.description.filter((entry): entry is string => typeof entry === 'string'))
+		: text(person.description);
 	const introduction = [role, description].filter(Boolean).join('. ');
 	const lines = [
 		`# ${name}`,

@@ -1,8 +1,15 @@
 {
     "name": "Tom Ponton",
     "role": "Student",
-    "tagline": "Aspiring to do whatever",
+    "tagline": "Loves making, rust systems, web apps and 3D games and engines.",
     "description": [
+        "$3Introduction:",
+        "I am a UK student who ",
+        "$3Aspirations",
+        "Looking for a software engineering degree apprenticeship (level 6)",
+        "$3Skills",
+        "",
+        "$3Work Experience",
         ""
     ],
     "location": "UK",

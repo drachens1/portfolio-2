@@ -5,6 +5,7 @@
 	import ProjectLinks from '#lib/components/ProjectLinks.svelte';
 	import UsedComp from '#lib/components/UsedComp.svelte';
 	import { getCompressedImageUrl } from '#lib/images.ts';
+	import { getDescriptionText, parseDescriptionHeading } from '#lib/description.ts';
 
 	let { data }: PageProps = $props();
 	let project = $derived(projectStore.get_project_from_name(page.params.project_name ?? ''));
@@ -41,6 +42,7 @@
 	function set_current_gallery_image(index: number) {
 		current_image_index = index;
 	}
+
 </script>
 
 <svelte:head>
@@ -48,7 +50,7 @@
 	<meta
 		name="description"
 		content={project
-			? project.description.join(' ').trim() || `Explore ${project.name}, a project by ${projectStore.person?.name ?? 'the portfolio owner'}.`
+			? getDescriptionText(project.description) || `Explore ${project.name}, a project by ${projectStore.person?.name ?? 'the portfolio owner'}.`
 			: 'Explore a portfolio project, including its details, images, and technologies.'}
 	/>
 </svelte:head>
@@ -117,7 +119,13 @@
 		{/if}
 		<div class="project-description">
 			{#each project.description as description}
-				<p>{description}</p>
+				{#if description.startsWith('$')}
+					<svelte:element this={`h${parseDescriptionHeading(description)?.level ?? 2}`}>
+						{parseDescriptionHeading(description)?.text}
+					</svelte:element>
+				{:else}
+					<p>{description}</p>
+				{/if}
 			{/each}
 		</div>
 	</div>

@@ -3,6 +3,8 @@
 	import { projectStore } from '#lib/stores/projectStore.svelte.ts';
 	import { getUsageIconUrl } from '#lib/images.ts';
 	import ProjectComp from '#lib/components/ProjectComp.svelte';
+	import PersonStructuredData from '#lib/components/PersonStructuredData.svelte';
+	import { getDescriptionText, parseDescriptionHeading } from '#lib/description.ts';
 
 	let person = $derived(projectStore.person);
 	let primarySkills = $derived(
@@ -27,12 +29,14 @@
 	);
 </script>
 
+<PersonStructuredData person={person} />
+
 <svelte:head>
 	<title>About | Tom Ponton</title>
 	<meta
 		name="description"
 		content={projectStore.person
-			? `Learn more about ${projectStore.person.name}, their work as a ${projectStore.person.role}, and their background. ${projectStore.person.description}`
+			? `Learn more about ${projectStore.person.name}, their work as a ${projectStore.person.role}, and their background. ${getDescriptionText(projectStore.person.description)}`
 			: 'Learn about the portfolio owner, their work, and background.'}
 	/>
 </svelte:head>
@@ -42,7 +46,13 @@
 		<h1>{projectStore.person.name}</h1>
 		<h2>{projectStore.person.role}</h2>
 		{#each projectStore.person.description as description}
-			<p>{description}</p>
+			{#if parseDescriptionHeading(description)}
+				<svelte:element this={`h${parseDescriptionHeading(description)?.level ?? 2}`}>
+					{parseDescriptionHeading(description)?.text}
+				</svelte:element>
+			{:else}
+				<p>{description}</p>
+			{/if}
 		{/each}
 	</div>
 	<aside class="about-details">
