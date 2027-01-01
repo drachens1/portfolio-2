@@ -3,6 +3,7 @@
 	import { projectStore } from '#lib/stores/projectStore.svelte.ts';
 	import { getUsageIconUrl } from '#lib/images.ts';
 	import ProjectComp from '#lib/components/ProjectComp.svelte';
+	import DescriptionText from '#lib/components/DescriptionText.svelte';
 	import PersonStructuredData from '#lib/components/PersonStructuredData.svelte';
 	import { getDescriptionText, parseDescriptionHeading } from '#lib/description.ts';
 
@@ -35,9 +36,7 @@
 	<title>About | Tom Ponton</title>
 	<meta
 		name="description"
-		content={projectStore.person
-			? `Learn more about ${projectStore.person.name}, their work as a ${projectStore.person.role}, and their background. ${getDescriptionText(projectStore.person.description)}`
-			: 'Learn about the portfolio owner, their work, and background.'}
+		content={projectStore.metas.pages.about}
 	/>
 </svelte:head>
 
@@ -48,10 +47,10 @@
 		{#each projectStore.person.description as description}
 			{#if parseDescriptionHeading(description)}
 				<svelte:element this={`h${parseDescriptionHeading(description)?.level ?? 2}`}>
-					{parseDescriptionHeading(description)?.text}
+					<DescriptionText text={parseDescriptionHeading(description)?.text ?? ''} />
 				</svelte:element>
 			{:else}
-				<p>{description}</p>
+				<p><DescriptionText text={description} /></p>
 			{/if}
 		{/each}
 	</div>
@@ -59,10 +58,10 @@
 		<section class="about-contact" aria-labelledby="contact-heading">
 			<div>
 				<h2 id="contact-heading">Contact me</h2>
-				<a href={`mailto:${person.links.email}`}>{person.links.email}</a>
-				<a href={person.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+				<a href={`mailto:${person.links.email}`} title="{person.name}'s Email">{person.links.email}</a>
+				<a href={person.links.github} target="_blank" rel="noopener noreferrer" title="{person.name}'s Github">GitHub</a>
 			</div>
-			<img class="about-logo" src={tp} alt="TP logo" width="160" height="160" />
+			<img class="about-logo" src={tp} alt="Tom Ponton's logo" width="160" height="160" />
 		</section>
 		<div class="about-skills">
 			<section aria-labelledby="primary-skills-heading">

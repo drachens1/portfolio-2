@@ -7,9 +7,7 @@
     <title>Home | Tom Ponton</title>
     <meta
         name="description"
-        content={projectStore.person
-            ? `Explore ${projectStore.person.role} ${projectStore.person.name}'s portfolio of projects.`
-            : 'Explore a personal portfolio of projects, skills, and background.'}
+        content={projectStore.metas.pages.home}
     />
 </svelte:head>
 
@@ -17,10 +15,8 @@
     <MiniProjectsDisplayer />
     <div class="center-stage">
         <div class="center-box">
-            <h1 id="home-heading">{projectStore.person?.name ?? 'Tom Ponton'}</h1>
-            {#if projectStore.person?.role}
-                <h2>{projectStore.person.role}</h2>
-            {/if}
+            <h1 id="home-heading">{projectStore.person.name}</h1>
+            <h2>{projectStore.person.role}</h2>
         </div>
     </div>
 </section>

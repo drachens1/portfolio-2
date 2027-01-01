@@ -1,15 +1,19 @@
 {
     "name": "Tom Ponton",
     "role": "Student",
-    "tagline": "Loves making, rust systems, web apps and 3D games and engines.",
+    "tagline": "Loves making, Rust systems, web apps and 3D games and engines.",
     "description": [
         "$3Introduction:",
-        "I am a UK student who ",
-        "$3Aspirations",
-        "Looking for a software engineering degree apprenticeship (level 6)",
-        "$3Skills",
-        "",
-        "$3Work Experience",
+        "I am a UK student who is aspiring for a software engineering degree apprenticeship (level 6) starting in September 2027. And I am completely self-taught and self-motivated every step of the way",
+        "$3What I do:",
+        "I most commonly code with the programming language Rust because I find it very readable and I especially like how it offers compile-time safety guarantees, macros and concise syntax (fn instead of function). My main projects I have used $BRust$B with are $BACorporateWorld$B, $BHorsey Zoney$B and $BSchool Database$B. But I have experience with other languages like Typescript which I have used in my websites and website development led me to enjoy the minor optimisations, like on this portfolio I made all the images convert to WebP's and be cut exactly to the served size.",
+        "$3Why software engineering:",
+        "The main reason I got into coding was from playing Minecraft and HOI4 and seeing how I would make it as a Minecraft server which is when I made $BBayograde$B which was a wargame server made in $BJava$B with $BMinestom$B. So this lead to an enjoyable experience of coding a wargame server with $BJava$B. It also led me to experiment with website development with $BBayograde Web$B.",
+        "$3What I am doing:",
+        "$BHorsey Zoney$B is a $BRust$B game, that uses my own 2D engine ($BChitin$B), that engine is designed around usability and ease of coding, while offering cross-platform support without manual platform branching (as in you don't need special functions to check platforms and run different code). The game itself is designed to be a survival style game, where you create towns and advance through the ages.",
+        "$3Experience:",
+        "I volunteer every Saturday morning at a local hedgehog rescue centre, which allows me to meet like-minded people and contribute in a small way to addressing the environmental crisis.",
+        "$3Interests outside of coding:",
         ""
     ],
     "location": "UK",
@@ -28,8 +32,7 @@
     "skills": {
         "primary": [
             "r",
-            "tj",
-            "t"
+            "tj"
         ],
         "tooling": [
             "g",

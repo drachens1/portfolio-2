@@ -46,7 +46,7 @@
 
 	let viewport = $state({ width: 1280, height: 720 });
 	let hasMeasuredViewport = $state(false);
-	let theme = $state<'light' | 'dark'>('dark');
+	const theme = 'dark';
 	let projects = $derived(projectStore.projects);
 	let settings = $derived(projectStore.project_settings);
 	let layoutManifest = $derived(projectStore.project_layout);
@@ -154,16 +154,6 @@
 	let hoveredCell = $state<number | null>(null);
 
 	onMount(() => {
-		const updateTheme = () => {
-			theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-		};
-		const themeObserver = new MutationObserver(updateTheme);
-		themeObserver.observe(document.documentElement, {
-			attributes: true,
-			attributeFilter: ['data-theme']
-		});
-		updateTheme();
-
 		const updateViewport = () => {
 			const nextViewport = { width: window.innerWidth, height: window.innerHeight };
 			if (nextViewport.width !== viewport.width || nextViewport.height !== viewport.height) {
@@ -177,7 +167,6 @@
 
 		return () => {
 			window.removeEventListener('resize', updateViewport);
-			themeObserver.disconnect();
 		};
 	});
 

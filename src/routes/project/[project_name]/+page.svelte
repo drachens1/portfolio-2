@@ -4,8 +4,9 @@
 	import type { PageProps } from './$types';
 	import ProjectLinks from '#lib/components/ProjectLinks.svelte';
 	import UsedComp from '#lib/components/UsedComp.svelte';
+	import DescriptionText from '#lib/components/DescriptionText.svelte';
 	import { getCompressedImageUrl } from '#lib/images.ts';
-	import { getDescriptionText, parseDescriptionHeading } from '#lib/description.ts';
+	import { parseDescriptionHeading } from '#lib/description.ts';
 
 	let { data }: PageProps = $props();
 	let project = $derived(projectStore.get_project_from_name(page.params.project_name ?? ''));
@@ -47,12 +48,7 @@
 
 <svelte:head>
 	<title>{data.title}</title>
-	<meta
-		name="description"
-		content={project
-			? getDescriptionText(project.description) || `Explore ${project.name}, a project by ${projectStore.person?.name ?? 'the portfolio owner'}.`
-			: 'Explore a portfolio project, including its details, images, and technologies.'}
-	/>
+	<meta name="description" content={data.description} />
 </svelte:head>
 
 {#if project}
@@ -119,12 +115,12 @@
 		{/if}
 		<div class="project-description">
 			{#each project.description as description}
-				{#if description.startsWith('$')}
+				{#if parseDescriptionHeading(description)}
 					<svelte:element this={`h${parseDescriptionHeading(description)?.level ?? 2}`}>
-						{parseDescriptionHeading(description)?.text}
+						<DescriptionText text={parseDescriptionHeading(description)?.text ?? ''} />
 					</svelte:element>
 				{:else}
-					<p>{description}</p>
+					<p><DescriptionText text={description} /></p>
 				{/if}
 			{/each}
 		</div>

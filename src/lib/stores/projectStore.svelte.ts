@@ -7,17 +7,20 @@ import type { Person } from '#lib/types/person.ts';
 import { type ProjectSettings, type Project, type Projects, type ProjectLayout } from '#lib/types/project.ts';
 import { SvelteMap } from 'svelte/reactivity';
 import type { Used } from '#lib/types/used.ts';
+import metasData from '#lib/data/metas.json';
+import type { Metas } from '#lib/types/metas.ts';
 
 export class ProjectsStore {
 	project_settings = $state<ProjectSettings>(projectSettingsData);
 	project_layout = $state<ProjectLayout>(projectLayoutData as unknown as ProjectLayout);
 	projects = $state<Projects>(projectData);
 	usages = $state<Used[]>(usageData.coding);
-	tools = $state<Used[]>(usageData.tooling)
+	tools = $state<Used[]>(usageData.tooling);
 	hovered_usage_id = $state<string | null>(null);
 	selected_usage_id = $state<string | null>(null);
 	person = $state<Person>(personData);
 	project_names = new SvelteMap<string, number>();
+	metas = $state<Metas>(metasData);
 
 	constructor() {
 		this.rebuildIndex();

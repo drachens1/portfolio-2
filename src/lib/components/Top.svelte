@@ -23,6 +23,3 @@
     ↑ Top
   </button>
 {/if}
-
-<style>
-</style>

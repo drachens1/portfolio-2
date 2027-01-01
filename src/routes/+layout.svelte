@@ -10,7 +10,6 @@
 	import VisitTracker from '#lib/components/VisitTracker.svelte';
 	import '../app.css';
 	import Top from '#lib/components/Top.svelte';
-	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	
 	let { children }: LayoutProps = $props();
 
@@ -27,26 +26,20 @@
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="site-header">
 	<div class="brand-group">
-		<a href="/" class="brand">{projectStore.person?.name ?? 'Tom Ponton'}</a>
-		{#if projectStore.person?.links.github}
-			<a
-				href={projectStore.person.links.github}
-				class="brand-github"
-				aria-label={`${projectStore.person.name} on GitHub`}
-			>
-				<img src={github_dark} class="icon github-icon" alt="Github icon" />
-			</a>
-		{/if}
+		<a href="/" class="brand">{projectStore.person.name}</a>
+		<a
+			href={projectStore.person.links.github}
+			class="brand-github"
+			aria-label={`${projectStore.person.name} on GitHub`}
+		>
+			<img src={github_dark} class="icon github-icon" alt="Github icon" />
+		</a>
 	</div>
 	<nav class="together" aria-label="Primary navigation">
 		<a href="/">Home</a>
 		<a href="/projects">Projects</a>
 		<a href="/about">About</a>
 	</nav>
-
-	<div class="header-actions">
-		<ThemeToggle />
-	</div>
 </header>
 
 <main id="main-content">

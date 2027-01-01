@@ -22,7 +22,5 @@
 </script>
 
 <svelte:head>
-	<script type="application/ld+json">
-		{@html JSON.stringify(structuredData).replace(/</g, '\\u003c')}
-	</script>
+	{@html `<script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, '\\u003c')}</script>`}
 </svelte:head>

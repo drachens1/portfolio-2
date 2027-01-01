@@ -4,6 +4,7 @@
     "projects": [
         {
             "name": "Bayograde",
+            "meta": "A Minecraft grand strategy server built with Minestom, featuring troop and click-based gameplay, research trees, factories, alliances, and fog of war.",
             "url_name": "bayograde",
             "used": [
                 "j",
@@ -41,6 +42,7 @@
         },
         {
             "name": "ACorporateWorld",
+            "meta": "A 3D world-building game featuring a terrain map, holographic menus, and transport routes.",
             "url_name": "acorporateworld",
             "used": [
                 "r",
@@ -91,6 +93,7 @@
         },
         {
             "name": "ACorporateWorld Builder",
+            "meta": "A tool for creating buildings, products, production methods, and recipes for ACorporateWorld.",
             "url_name": "acorporateworld_builder",
             "used": [
                 "r",
@@ -123,6 +126,7 @@
         },
         {
             "name": "Tmail",
+            "meta": "An email inbox interface with unread indicators, animated navigation, and saved contacts.",
             "url_name": "tmail",
             "used": [
                 "r"
@@ -152,6 +156,7 @@
         },
         {
             "name": "Baron Golden",
+            "meta": "A game board where competitors occupy seats around a table.",
             "url_name": "baron_golden",
             "used": [
                 "r",
@@ -179,6 +184,7 @@
         },
         {
             "name": "Intellij Run",
+            "meta": "A custom run interface with a green background, rounded edges, and a run arrow.",
             "url_name": "intellij_run",
             "used": [
                 "tj"
@@ -202,6 +208,7 @@
         },
         {
             "name": "School Database",
+            "meta": "A database interface with clickable customer and product tables arranged in groups.",
             "url_name": "school_database",
             "used": [
                 "r",
@@ -234,6 +241,7 @@
         },
         {
             "name": "Wallpaper",
+            "meta": "A daily wallpaper page with uploaded images arranged by date.",
             "url_name": "wallpaper",
             "used": [
                 "r",
@@ -269,6 +277,7 @@
         },
         {
             "name": "Portfolio 2",
+            "meta": "An earlier version of this portfolio, featuring a manually arranged project mosaic.",
             "url_name": "portfolio",
             "used": [
                 "s",
@@ -293,6 +302,7 @@
         },
         {
             "name": "YT Blocker",
+            "meta": "A small tool for blocking YouTube Shorts.",
             "url_name": "yt_blocker",
             "used": [
                 "tj",
@@ -317,6 +327,7 @@
         },
         {
             "name": "Top Down School",
+            "meta": "A top-down school game featuring troop vision cones, buildings, and command controls.",
             "url_name": "top_down_school",
             "used": [
                 "p"
@@ -340,6 +351,7 @@
         },
         {
             "name": "Rustified World Peace",
+            "meta": "A procedural map project with randomized countries, terrain, and water depth.",
             "url_name": "rustified_world_peace",
             "used": [
                 "r",
@@ -379,6 +391,7 @@
         },
         {
             "name": "Flashcards",
+            "meta": "A flashcard study app with revision, history, and settings views.",
             "url_name": "flashcards",
             "used": [
                 "j",
@@ -418,6 +431,7 @@
         },
         {
             "name": "Bayograde Web",
+            "meta": "A web companion for Bayograde, with navigation pages and a join flow.",
             "url_name": "bayograde_web",
             "used": [
                 "tj",
@@ -453,6 +467,7 @@
         },
         {
             "name": "Random Engines",
+            "meta": "A project exploring randomly generated engine designs.",
             "url_name": "random_engines",
             "used": [
                 "o",
@@ -514,6 +529,7 @@
         },
         {
             "name": "My Diary",
+            "meta": "A simple diary app for creating and editing entries by date.",
             "url_name": "my_diary",
             "used": [
                 "r",
@@ -546,6 +562,7 @@
         },
         {
             "name": "Drach Save",
+            "meta": "A project called Drach Save, built as part of the portfolio.",
             "url_name": "drach_save",
             "used": [
                 "r"
@@ -565,6 +582,7 @@
         },
         {
             "name": "Mistral CLI",
+            "meta": "A command-line project written in Rust.",
             "url_name": "mistral_cli",
             "used": [
                 "r"
@@ -588,6 +606,7 @@
         },
         {
             "name": "Time Web",
+            "meta": "A web-based clock with synchronized time, timer, and stopwatch views.",
             "url_name": "time_web",
             "used": [
                 "r",
@@ -614,11 +633,12 @@
             "videos": [
                 "timer.mp4"
             ],
-            "site": "https://time.tomponton.co.uk/",
+            "site": "https://oldtime.tomponton.co.uk/",
             "description": []
         },
         {
             "name": "Bus Time",
+            "meta": "A bus-time tool for selecting a route and recording arrival times.",
             "url_name": "bus_time",
             "used": [
                 "r",
@@ -649,6 +669,7 @@
         },
         {
             "name": "Discord Bot(s)",
+            "meta": "A collection of Discord bot projects.",
             "url_name": "discord_bots",
             "used": [
                 "r"
@@ -666,6 +687,7 @@
         },
         {
             "name": "Horsey Zoney",
+            "meta": "A game project with a player exploring grassy terrain and managing an inventory.",
             "url_name": "horsey_zoney",
             "used": [
                 "r"
@@ -689,6 +711,7 @@
         },
         {
             "name": "Dummy Emporium",
+            "meta": "An online storefront with searchable product cards, reviews, and randomized quotations.",
             "url_name": "dummy_emporium",
             "used": [
                 "n",
@@ -717,6 +740,7 @@
         },
         {
             "name": "Old Portfolio",
+            "meta": "An earlier portfolio website with project carousels and an about page.",
             "url_name": "old_portfolio",
             "used": [
                 "r",

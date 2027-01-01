@@ -1,6 +1,7 @@
 
 export interface Project {
     name: string,
+    meta: string,
     used?: string[],
     url_name: string,
     github?: GithubLink[],
@@ -19,8 +20,6 @@ export interface ProjectImage {
 export type ProjectImageData = string | ProjectImage;
 
 export interface Projects {
-    rows: number;
-    columns: number;
     projects: Project[]
 }
 
